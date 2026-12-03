@@ -71,14 +71,10 @@ public class PhotoStore {
     //  Dieu kien (LibraryApplet kiem tra truoc): the hoat dong va da VERIFY_PIN. KHONG huy phien.
     //  Phai gui lan luot khoi 0, 1, 2, ... den het.
     // =====================================================================
-    public void setPhoto(APDU apdu) {
-        byte[] buf = apdu.getBuffer();
-        short idx = blockIndex(buf);                       // sai chi so -> 6A86
-        short len = PinManager.readData(apdu);
-        short off = ISO7816.OFFSET_CDATA;
-        if (len < (short) 1 || len > BLOCK_LEN) {
-            ISOException.throwIt(PinManager.SW_WRONG_LENGTH);        // 6700
-        }
+    public void setPhoto(APDU apdu, byte[] buf) {
+        short idx = blockIndex(apdu.getBuffer());           // sai chi so -> 6A86
+        short len = PinManager.readData(apdu, buf, (short) 1, BLOCK_LEN);
+        short off = 0;
 
         short total;                                       // tong do dai du lieu = 2 + do dai anh
         if (idx == (short) 0) {
@@ -156,7 +152,7 @@ public class PhotoStore {
     //  P1 P2 = chi so khoi (0..12). Tra toi da 240 byte cua (2 byte do dai + anh).
     //  Khoi 0 cho biet do dai anh, tu do biet con bao nhieu khoi. Dieu kien: the hoat dong, da VERIFY_PIN.
     // =====================================================================
-    public void getPhoto(APDU apdu) {
+    public void getPhoto(APDU apdu, byte[] response) {
         byte[] buf = apdu.getBuffer();
         short idx = blockIndex(buf);                       // sai chi so -> 6A86
         if (!photoValid) {
@@ -180,9 +176,12 @@ public class PhotoStore {
         aesCbc.init(aesKey, Cipher.MODE_DECRYPT, photo, ivOff, IV_LEN);
         aesCbc.doFinal(photo, (short) (IV_LEN + start), padded, workBuf, (short) 0);
 
-        Util.arrayCopyNonAtomic(workBuf, (short) 0, buf, (short) 0, outLen);
+        apdu.setOutgoing();
+        apdu.setOutgoingLength(outLen);
+        Util.arrayCopyNonAtomic(workBuf, (short) 0, response, (short) 0, outLen);
         wipe();
-        apdu.setOutgoingAndSend((short) 0, outLen);
+        // Giu response den khi JCRE gui xong. Applet xoa o APDU ke tiep.
+        apdu.sendBytesLong(response, (short) 0, outLen);
     }
 
     // =====================================================================

@@ -1,5 +1,5 @@
 // converted by version 1.3
-// on Tue Nov 24 20:47:35 ICT 2026
+// on Wed Dec 02 19:06:02 ICT 2026
 
 .package library {
 	.aid 0xF0:0x4C:0x49:0x42:0x0;
@@ -54,57 +54,57 @@
 		// 17
 		instanceFieldRef PhotoStore LibraryApplet/photoStore;
 		// 18
-		instanceFieldRef KeyManager PhotoStore/keys;
+		instanceFieldRef byte[] LibraryApplet/commandData;
 		// 19
-		instanceFieldRef byte[] PhotoStore/photo;
+		instanceFieldRef KeyManager PhotoStore/keys;
 		// 20
-		instanceFieldRef boolean PhotoStore/photoValid;
+		instanceFieldRef byte[] PhotoStore/photo;
 		// 21
-		instanceFieldRef byte[] PhotoStore/workBuf;
+		instanceFieldRef boolean PhotoStore/photoValid;
 		// 22
-		instanceFieldRef byte[] PhotoStore/cipherBuf;
+		instanceFieldRef byte[] PhotoStore/workBuf;
 		// 23
-		instanceFieldRef byte[] PhotoStore/ivRam;
+		instanceFieldRef byte[] PhotoStore/cipherBuf;
 		// 24
-		instanceFieldRef short[] PhotoStore/upload;
+		instanceFieldRef byte[] PhotoStore/ivRam;
 		// 25
-		instanceFieldRef 1.20 PhotoStore/aesKey;
+		instanceFieldRef short[] PhotoStore/upload;
 		// 26
-		instanceFieldRef 2.1 PhotoStore/aesCbc;
+		instanceFieldRef 1.20 PhotoStore/aesKey;
 		// 27
-		instanceFieldRef 1.14 PhotoStore/randomData;
+		instanceFieldRef 2.1 PhotoStore/aesCbc;
 		// 28
-		instanceFieldRef KeyManager PinManager/keys;
+		instanceFieldRef 1.14 PhotoStore/randomData;
 		// 29
-		instanceFieldRef 3.9 PinManager/pin;
+		instanceFieldRef KeyManager PinManager/keys;
 		// 30
-		instanceFieldRef 3.9 PinManager/puk;
+		instanceFieldRef 3.9 PinManager/pin;
 		// 31
-		instanceFieldRef byte[] PinManager/cardId;
+		instanceFieldRef 3.9 PinManager/puk;
 		// 32
-		instanceFieldRef byte PinManager/state;
+		instanceFieldRef byte[] PinManager/cardId;
 		// 33
-		instanceFieldRef KeyManager ProfileStore/keys;
+		instanceFieldRef byte PinManager/state;
 		// 34
-		instanceFieldRef byte[] ProfileStore/policy;
+		instanceFieldRef KeyManager ProfileStore/keys;
 		// 35
-		instanceFieldRef byte[] ProfileStore/counter;
+		instanceFieldRef byte[] ProfileStore/policy;
 		// 36
-		instanceFieldRef byte[] ProfileStore/profile;
+		instanceFieldRef byte[] ProfileStore/counter;
 		// 37
-		instanceFieldRef byte[] ProfileStore/workBuf;
+		instanceFieldRef byte[] ProfileStore/profile;
 		// 38
-		instanceFieldRef byte[] ProfileStore/cipherBuf;
+		instanceFieldRef byte[] ProfileStore/workBuf;
 		// 39
-		instanceFieldRef byte[] ProfileStore/ivRam;
+		instanceFieldRef byte[] ProfileStore/cipherBuf;
 		// 40
-		instanceFieldRef 1.14 ProfileStore/randomData;
+		instanceFieldRef byte[] ProfileStore/ivRam;
 		// 41
-		instanceFieldRef 1.20 ProfileStore/aesKey;
+		instanceFieldRef 1.14 ProfileStore/randomData;
 		// 42
-		instanceFieldRef 2.1 ProfileStore/aesCbc;
+		instanceFieldRef 1.20 ProfileStore/aesKey;
 		// 43
-		staticMethodRef PinManager/<init>(Llibrary/KeyManager;)V;
+		instanceFieldRef 2.1 ProfileStore/aesCbc;
 		// 44
 		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
 		// 45
@@ -122,188 +122,208 @@
 		// 50
 		classRef 1.20;		// javacard/security/AESKey
 		// 51
-		classRef LibraryApplet;
-		// 52
-		staticMethodRef LibraryApplet/<init>()V;
-		// 53
-		virtualMethodRef 3.3.2([BSB)V;		// register([BSB)V
-		// 54
-		virtualMethodRef PinManager/endSession()V;
-		// 55
-		virtualMethodRef 3.3.3()Z;		// selectingApplet()Z
-		// 56
-		virtualMethodRef 3.10.1()[B;		// getBuffer()[B
-		// 57
-		virtualMethodRef PinManager/checkNotDestroyed()V;
-		// 58
-		staticMethodRef LibraryApplet/issueCard(Ljavacard/framework/APDU;)V;
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-		// 59
-		virtualMethodRef PinManager/getStatus(Ljavacard/framework/APDU;)V;
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-		// 60
-		virtualMethodRef PinManager/verifyPin(Ljavacard/framework/APDU;)V;
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-		// 61
-		virtualMethodRef PinManager/changePin(Ljavacard/framework/APDU;)V;
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-		// 62
-		virtualMethodRef PinManager/unblock(Ljavacard/framework/APDU;)V;
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-		// 63
-		virtualMethodRef PinManager/requireActive()V;
-		// 64
-		virtualMethodRef PinManager/requireVerified()V;
-		// 65
-		virtualMethodRef ProfileStore/getInfo(Ljavacard/framework/APDU;)V;
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-		// 66
-		virtualMethodRef ProfileStore/setInfo(Ljavacard/framework/APDU;)V;
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-		// 67
-		virtualMethodRef PhotoStore/getPhoto(Ljavacard/framework/APDU;)V;
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-		// 68
-		virtualMethodRef PhotoStore/setPhoto(Ljavacard/framework/APDU;)V;
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-		// 69
-		virtualMethodRef PinManager/requireBlank()V;
-		// 70
-		staticMethodRef PinManager/readData(Ljavacard/framework/APDU;)S;
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-		// 71
-		staticMethodRef PinManager/isDigits([BSSSS)Z;
-		// 72
-		staticMethodRef 3.8.1()V;		// javacard/framework/JCSystem.beginTransaction()V
-		// 73
-		virtualMethodRef PinManager/setupFromIssue([BSSSS)V;
-		// 74
-		virtualMethodRef ProfileStore/saveIssueData([BSS)V;
-		// 75
-		staticMethodRef 3.8.2()V;		// javacard/framework/JCSystem.commitTransaction()V
-		// 76
 		staticMethodRef 1.14.0(B)Ljavacard/security/RandomData;;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
 			.descriptor	Ljavacard/security/RandomData;	1.14;
 
+		// 52
+		classRef LibraryApplet;
+		// 53
+		staticMethodRef LibraryApplet/<init>()V;
+		// 54
+		virtualMethodRef 3.3.2([BSB)V;		// register([BSB)V
+		// 55
+		virtualMethodRef PinManager/endSession()V;
+		// 56
+		staticMethodRef LibraryApplet/clearCommandData()V;
+		// 57
+		virtualMethodRef 3.3.3()Z;		// selectingApplet()Z
+		// 58
+		virtualMethodRef 3.10.1()[B;		// getBuffer()[B
+		// 59
+		virtualMethodRef PinManager/checkNotDestroyed()V;
+		// 60
+		staticMethodRef LibraryApplet/dispatch(Ljavacard/framework/APDU;B)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 61
+		staticMethodRef LibraryApplet/issueCard(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 62
+		virtualMethodRef PinManager/getStatus(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 63
+		virtualMethodRef PinManager/verifyPin(Ljavacard/framework/APDU;[B)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 64
+		virtualMethodRef PinManager/changePin(Ljavacard/framework/APDU;[B)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 65
+		virtualMethodRef PinManager/unblock(Ljavacard/framework/APDU;[B)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 66
+		virtualMethodRef PinManager/requireActive()V;
+		// 67
+		virtualMethodRef PinManager/requireVerified()V;
+		// 68
+		virtualMethodRef ProfileStore/getInfo(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 69
+		virtualMethodRef ProfileStore/setInfo(Ljavacard/framework/APDU;[B)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 70
+		virtualMethodRef PhotoStore/getPhoto(Ljavacard/framework/APDU;[B)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 71
+		virtualMethodRef PhotoStore/setPhoto(Ljavacard/framework/APDU;[B)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 72
+		virtualMethodRef PinManager/requireBlank()V;
+		// 73
+		staticMethodRef PinManager/readData(Ljavacard/framework/APDU;[BSS)S;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 74
+		staticMethodRef PinManager/isDigits([BSSSS)Z;
+		// 75
+		staticMethodRef 3.8.1()V;		// javacard/framework/JCSystem.beginTransaction()V
+		// 76
+		virtualMethodRef PinManager/setupFromIssue([BSSSS)V;
 		// 77
+		virtualMethodRef ProfileStore/saveIssueData([BSS)V;
+		// 78
+		staticMethodRef 3.8.2()V;		// javacard/framework/JCSystem.commitTransaction()V
+		// 79
 		staticMethodRef 2.1.0(BZ)Ljavacardx/crypto/Cipher;;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
 			.descriptor	Ljavacardx/crypto/Cipher;	2.1;
 
-		// 78
-		staticMethodRef 3.8.13(SB)[B;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
-		// 79
-		virtualMethodRef 1.14.1([BSS)V;		// generateData([BSS)V
 		// 80
-		staticMethodRef KeyManager/deriveKek([BSS[B)V;
+		staticMethodRef 3.8.13(SB)[B;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
 		// 81
-		staticMethodRef KeyManager/wrapDekInto([B)V;
+		virtualMethodRef 1.14.1([BSS)V;		// generateData([BSS)V
 		// 82
-		staticMethodRef 3.8.15(SB)[S;		// javacard/framework/JCSystem.makeTransientShortArray(SB)[S
+		staticMethodRef KeyManager/deriveKek([BSS[B)V;
 		// 83
-		staticMethodRef 3.16.1([BS[BSS)S;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+		staticMethodRef KeyManager/wrapDekInto([B)V;
 		// 84
-		virtualMethodRef 1.11.4()V;		// reset()V
+		staticMethodRef 3.16.1([BS[BSS)S;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 		// 85
-		virtualMethodRef 1.11.1([BSS[BS)S;		// doFinal([BSS[BS)S
+		staticMethodRef 3.8.15(SB)[S;		// javacard/framework/JCSystem.makeTransientShortArray(SB)[S
 		// 86
-		staticMethodRef KeyManager/unwrapDek([B)V;
+		virtualMethodRef 1.11.4()V;		// reset()V
 		// 87
-		staticMethodRef PhotoStore/blockIndex([B)S;
+		virtualMethodRef 1.11.1([BSS[BS)S;		// doFinal([BSS[BS)S
 		// 88
-		staticMethodRef 3.16.4([BS)S;		// javacard/framework/Util.getShort([BS)S
+		staticMethodRef KeyManager/unwrapDek([B)V;
 		// 89
-		staticMethodRef PhotoStore/roundUp16(S)S;
+		staticMethodRef KeyManager/checkCv()V;
 		// 90
-		virtualMethodRef KeyManager/dek()[B;
+		staticMethodRef PhotoStore/blockIndex([B)S;
 		// 91
+		staticMethodRef 3.16.4([BS)S;		// javacard/framework/Util.getShort([BS)S
+		// 92
+		staticMethodRef PhotoStore/roundUp16(S)S;
+		// 93
+		virtualMethodRef KeyManager/dek()[B;
+		// 94
 		virtualMethodRef 2.1.4(Ljavacard/security/Key;B[BSS)V;		// init(Ljavacard/security/Key;B[BSS)V
 			.descriptor	Ljavacard/security/Key;	1.0;
 
-		// 92
-		staticMethodRef PhotoStore/wipe()V;
-		// 93
-		staticMethodRef PhotoStore/readImageLength()S;
-		// 94
-		virtualMethodRef 3.10.8(SS)V;		// setOutgoingAndSend(SS)V
 		// 95
-		staticMethodRef KeyManager/checkCv()V;
+		staticMethodRef PhotoStore/wipe()V;
 		// 96
-		classRef 3.9;		// javacard/framework/OwnerPIN
+		staticMethodRef PhotoStore/readImageLength()S;
 		// 97
-		staticMethodRef 3.9.0(BB)V;		// javacard/framework/OwnerPIN.<init>(BB)V
+		virtualMethodRef 3.10.7()S;		// setOutgoing()S
 		// 98
-		staticMethodRef KeyManager/rewrapForPin([BSS)V;
+		virtualMethodRef 3.10.9(S)V;		// setOutgoingLength(S)V
 		// 99
-		staticMethodRef 3.16.3([BSSB)S;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+		virtualMethodRef 3.10.5([BSS)V;		// sendBytesLong([BSS)V
 		// 100
-		virtualMethodRef 1.11.5([BSS)V;		// update([BSS)V
+		staticMethodRef KeyManager/rewrapForPin([BSS)V;
 		// 101
-		staticMethodRef 3.16.2([BS[BSS)S;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+		classRef 3.9;		// javacard/framework/OwnerPIN
 		// 102
-		virtualMethodRef 3.9.4()Z;		// isValidated()Z
+		staticMethodRef 3.9.0(BB)V;		// javacard/framework/OwnerPIN.<init>(BB)V
 		// 103
-		virtualMethodRef 3.9.5()V;		// reset()V
+		staticMethodRef 3.16.3([BSSB)S;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 		// 104
-		virtualMethodRef 3.10.6()S;		// setIncomingAndReceive()S
+		virtualMethodRef 1.11.5([BSS)V;		// update([BSS)V
 		// 105
-		virtualMethodRef 3.9.2()B;		// getTriesRemaining()B
+		staticMethodRef 3.16.2([BS[BSS)S;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
 		// 106
-		virtualMethodRef 3.9.8([BSB)V;		// update([BSB)V
-		// 107
-		virtualMethodRef KeyManager/onIssue([BSSSS)V;
-		// 108
-		classRef 3.7;		// javacard/framework/ISOException
-		// 109
-		virtualMethodRef 3.9.1([BSB)Z;		// check([BSB)Z
-		// 110
-		staticMethodRef PinManager/failPin()V;
-		// 111
-		virtualMethodRef KeyManager/onVerified([BSS)V;
-		// 112
-		virtualMethodRef 3.7.1()S;		// getReason()S
-		// 113
-		virtualMethodRef KeyManager/onPinChanged([BSS)V;
-		// 114
-		virtualMethodRef KeyManager/onUnblock([BSSSS)V;
-		// 115
 		virtualMethodRef 2.1.3(Ljavacard/security/Key;B)V;		// init(Ljavacard/security/Key;B)V
 			.descriptor	Ljavacard/security/Key;	1.0;
 
+		// 107
+		virtualMethodRef 3.9.4()Z;		// isValidated()Z
+		// 108
+		virtualMethodRef 3.9.5()V;		// reset()V
+		// 109
+		virtualMethodRef 3.10.6()S;		// setIncomingAndReceive()S
+		// 110
+		virtualMethodRef 3.10.15()S;		// getIncomingLength()S
+		// 111
+		virtualMethodRef 3.10.16()S;		// getOffsetCdata()S
+		// 112
+		virtualMethodRef 3.10.3(S)S;		// receiveBytes(S)S
+		// 113
+		virtualMethodRef 3.9.2()B;		// getTriesRemaining()B
+		// 114
+		virtualMethodRef 3.9.8([BSB)V;		// update([BSB)V
+		// 115
+		virtualMethodRef KeyManager/onIssue([BSSSS)V;
 		// 116
-		virtualMethodRef 2.1.1([BSS[BS)S;		// doFinal([BSS[BS)S
+		classRef 3.7;		// javacard/framework/ISOException
 		// 117
-		staticMethodRef 3.16.0([BS[BSS)B;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+		virtualMethodRef 3.9.1([BSB)Z;		// check([BSB)Z
 		// 118
-		virtualMethodRef KeyManager/clearSession()V;
+		staticMethodRef PinManager/failPin()V;
 		// 119
-		staticMethodRef 3.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		virtualMethodRef KeyManager/onVerified([BSS)V;
 		// 120
-		staticMethodRef 3.3.0()V;		// javacard/framework/Applet.<init>()V
+		virtualMethodRef 3.7.1()S;		// getReason()S
 		// 121
-		classRef KeyManager;
+		virtualMethodRef KeyManager/onPinChanged([BSS)V;
 		// 122
-		staticMethodRef KeyManager/<init>()V;
+		virtualMethodRef KeyManager/onUnblock([BSSSS)V;
 		// 123
+		virtualMethodRef 3.10.8(SS)V;		// setOutgoingAndSend(SS)V
+		// 124
+		virtualMethodRef 2.1.1([BSS[BS)S;		// doFinal([BSS[BS)S
+		// 125
+		staticMethodRef 3.16.0([BS[BSS)B;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+		// 126
+		virtualMethodRef KeyManager/clearSession()V;
+		// 127
+		staticMethodRef 3.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		// 128
+		staticMethodRef 3.3.0()V;		// javacard/framework/Applet.<init>()V
+		// 129
+		classRef KeyManager;
+		// 130
+		staticMethodRef KeyManager/<init>()V;
+		// 131
 		staticMethodRef 1.11.0(BZ)Ljavacard/security/MessageDigest;;		// javacard/security/MessageDigest.getInstance(BZ)Ljavacard/security/MessageDigest;
 			.descriptor	Ljavacard/security/MessageDigest;	1.11;
 
-		// 124
+		// 132
 		classRef PinManager;
-		// 125
+		// 133
+		staticMethodRef PinManager/<init>(Llibrary/KeyManager;)V;
+		// 134
 		staticMethodRef ProfileStore/encryptWorkBufAndSave()V;
-		// 126
+		// 135
 		staticMethodRef ProfileStore/wipeWork()V;
-		// 127
+		// 136
 		staticMethodRef ProfileStore/decryptToWorkBuf()V;
 	}
 
@@ -373,36 +393,36 @@
 					aload_0;
 					bspush 16;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
 					putfield_a 5;		// reference library/KeyManager.dekRam
 					aload_0;
 					bspush 16;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
 					putfield_a 6;		// reference library/KeyManager.kekRam
 					aload_0;
 					bspush 32;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
 					putfield_a 7;		// reference library/KeyManager.hashBufRam
 					aload_0;
 					bspush 16;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
 					putfield_a 8;		// reference library/KeyManager.wrapTmpRam
 					aload_0;
 					bspush 16;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
 					putfield_a 9;		// reference library/KeyManager.saltTmpRam
 					aload_0;
 					sconst_2;
-					invokestatic 76;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
+					invokestatic 51;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
 					putfield_a 10;		// reference library/KeyManager.randomData
 					aload_0;
 					sconst_4;
 					sconst_0;
-					invokestatic 123;		// javacard/security/MessageDigest.getInstance(BZ)Ljavacard/security/MessageDigest;
+					invokestatic 131;		// javacard/security/MessageDigest.getInstance(BZ)Ljavacard/security/MessageDigest;
 					putfield_a 11;		// reference library/KeyManager.sha256
 					aload_0;
 					bspush 14;
@@ -414,7 +434,7 @@
 					aload_0;
 					bspush 14;
 					sconst_0;
-					invokestatic 77;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
+					invokestatic 79;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
 					putfield_a 13;		// reference library/KeyManager.aesEcb
 					return;
 		}
@@ -435,65 +455,65 @@
 					getfield_a_this 5;		// reference library/KeyManager.dekRam
 					sconst_0;
 					bspush 16;
-					invokevirtual 79;		// generateData([BSS)V
+					invokevirtual 81;		// generateData([BSS)V
 					getfield_a_this 10;		// reference library/KeyManager.randomData
 					getfield_a_this 9;		// reference library/KeyManager.saltTmpRam
 					sconst_0;
 					bspush 16;
-					invokevirtual 79;		// generateData([BSS)V
+					invokevirtual 81;		// generateData([BSS)V
 					aload_0;
 					aload_1;
 					sload_2;
 					sload_3;
 					getfield_a_this 9;		// reference library/KeyManager.saltTmpRam
-					invokespecial 80;		// library/KeyManager.deriveKek([BSS[B)V
+					invokespecial 82;		// library/KeyManager.deriveKek([BSS[B)V
 					aload_0;
 					getfield_a_this 2;		// reference library/KeyManager.wrappedDekPin
-					invokespecial 81;		// library/KeyManager.wrapDekInto([B)V
+					invokespecial 83;		// library/KeyManager.wrapDekInto([B)V
 					getfield_a_this 9;		// reference library/KeyManager.saltTmpRam
 					sconst_0;
 					getfield_a_this 0;		// reference library/KeyManager.saltPin
 					sconst_0;
 					bspush 16;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
 					getfield_a_this 10;		// reference library/KeyManager.randomData
 					getfield_a_this 9;		// reference library/KeyManager.saltTmpRam
 					sconst_0;
 					bspush 16;
-					invokevirtual 79;		// generateData([BSS)V
+					invokevirtual 81;		// generateData([BSS)V
 					aload_0;
 					aload_1;
 					sload 4;
 					sload 5;
 					getfield_a_this 9;		// reference library/KeyManager.saltTmpRam
-					invokespecial 80;		// library/KeyManager.deriveKek([BSS[B)V
+					invokespecial 82;		// library/KeyManager.deriveKek([BSS[B)V
 					aload_0;
 					getfield_a_this 3;		// reference library/KeyManager.wrappedDekPuk
-					invokespecial 81;		// library/KeyManager.wrapDekInto([B)V
+					invokespecial 83;		// library/KeyManager.wrapDekInto([B)V
 					getfield_a_this 9;		// reference library/KeyManager.saltTmpRam
 					sconst_0;
 					getfield_a_this 1;		// reference library/KeyManager.saltPuk
 					sconst_0;
 					bspush 16;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
 					getfield_a_this 11;		// reference library/KeyManager.sha256
-					invokevirtual 84;		// reset()V
+					invokevirtual 86;		// reset()V
 					getfield_a_this 11;		// reference library/KeyManager.sha256
 					getfield_a_this 5;		// reference library/KeyManager.dekRam
 					sconst_0;
 					bspush 16;
 					getfield_a_this 7;		// reference library/KeyManager.hashBufRam
 					sconst_0;
-					invokevirtual 85;		// doFinal([BSS[BS)S
+					invokevirtual 87;		// doFinal([BSS[BS)S
 					pop;
 					getfield_a_this 7;		// reference library/KeyManager.hashBufRam
 					sconst_0;
 					getfield_a_this 4;		// reference library/KeyManager.keyCheckVal
 					sconst_0;
 					sconst_4;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
 					return;
 		}
@@ -507,12 +527,12 @@
 					sload_2;
 					sload_3;
 					getfield_a_this 0;		// reference library/KeyManager.saltPin
-					invokespecial 80;		// library/KeyManager.deriveKek([BSS[B)V
+					invokespecial 82;		// library/KeyManager.deriveKek([BSS[B)V
 					aload_0;
 					getfield_a_this 2;		// reference library/KeyManager.wrappedDekPin
-					invokespecial 86;		// library/KeyManager.unwrapDek([B)V
+					invokespecial 88;		// library/KeyManager.unwrapDek([B)V
 					aload_0;
-					invokespecial 95;		// library/KeyManager.checkCv()V
+					invokespecial 89;		// library/KeyManager.checkCv()V
 					return;
 		}
 
@@ -524,7 +544,7 @@
 					aload_1;
 					sload_2;
 					sload_3;
-					invokespecial 98;		// library/KeyManager.rewrapForPin([BSS)V
+					invokespecial 100;		// library/KeyManager.rewrapForPin([BSS)V
 					return;
 		}
 
@@ -537,17 +557,17 @@
 					sload_2;
 					sload_3;
 					getfield_a_this 1;		// reference library/KeyManager.saltPuk
-					invokespecial 80;		// library/KeyManager.deriveKek([BSS[B)V
+					invokespecial 82;		// library/KeyManager.deriveKek([BSS[B)V
 					aload_0;
 					getfield_a_this 3;		// reference library/KeyManager.wrappedDekPuk
-					invokespecial 86;		// library/KeyManager.unwrapDek([B)V
+					invokespecial 88;		// library/KeyManager.unwrapDek([B)V
 					aload_0;
-					invokespecial 95;		// library/KeyManager.checkCv()V
+					invokespecial 89;		// library/KeyManager.checkCv()V
 					aload_0;
 					aload_1;
 					sload 4;
 					sload 5;
-					invokespecial 98;		// library/KeyManager.rewrapForPin([BSS)V
+					invokespecial 100;		// library/KeyManager.rewrapForPin([BSS)V
 					return;
 		}
 
@@ -559,31 +579,31 @@
 					sconst_0;
 					bspush 16;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
 					getfield_a_this 6;		// reference library/KeyManager.kekRam
 					sconst_0;
 					bspush 16;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
 					getfield_a_this 7;		// reference library/KeyManager.hashBufRam
 					sconst_0;
 					bspush 32;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
 					getfield_a_this 8;		// reference library/KeyManager.wrapTmpRam
 					sconst_0;
 					bspush 16;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
 					getfield_a_this 9;		// reference library/KeyManager.saltTmpRam
 					sconst_0;
 					bspush 16;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
 					return;
 		}
@@ -596,22 +616,22 @@
 					getfield_a_this 9;		// reference library/KeyManager.saltTmpRam
 					sconst_0;
 					bspush 16;
-					invokevirtual 79;		// generateData([BSS)V
+					invokevirtual 81;		// generateData([BSS)V
 					aload_0;
 					aload_1;
 					sload_2;
 					sload_3;
 					getfield_a_this 9;		// reference library/KeyManager.saltTmpRam
-					invokespecial 80;		// library/KeyManager.deriveKek([BSS[B)V
+					invokespecial 82;		// library/KeyManager.deriveKek([BSS[B)V
 					aload_0;
 					getfield_a_this 2;		// reference library/KeyManager.wrappedDekPin
-					invokespecial 81;		// library/KeyManager.wrapDekInto([B)V
+					invokespecial 83;		// library/KeyManager.wrapDekInto([B)V
 					getfield_a_this 9;		// reference library/KeyManager.saltTmpRam
 					sconst_0;
 					getfield_a_this 0;		// reference library/KeyManager.saltPin
 					sconst_0;
 					bspush 16;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
 					return;
 		}
@@ -621,48 +641,48 @@
 			.locals 1;
 
 				L0:	getfield_a_this 11;		// reference library/KeyManager.sha256
-					invokevirtual 84;		// reset()V
+					invokevirtual 86;		// reset()V
 					getfield_a_this 11;		// reference library/KeyManager.sha256
 					aload_1;
 					sload_2;
 					sload_3;
-					invokevirtual 100;		// update([BSS)V
+					invokevirtual 104;		// update([BSS)V
 					getfield_a_this 11;		// reference library/KeyManager.sha256
 					aload 4;
 					sconst_0;
 					bspush 16;
 					getfield_a_this 7;		// reference library/KeyManager.hashBufRam
 					sconst_0;
-					invokevirtual 85;		// doFinal([BSS[BS)S
+					invokevirtual 87;		// doFinal([BSS[BS)S
 					pop;
 					sconst_1;
 					sstore 5;
-				L1:	goto L3;
+				L1:	sload 5;
+					bspush 100;
+					if_scmpge L3;
 				L2:	getfield_a_this 11;		// reference library/KeyManager.sha256
-					invokevirtual 84;		// reset()V
+					invokevirtual 86;		// reset()V
 					getfield_a_this 11;		// reference library/KeyManager.sha256
 					getfield_a_this 7;		// reference library/KeyManager.hashBufRam
 					sconst_0;
 					bspush 32;
-					invokevirtual 100;		// update([BSS)V
+					invokevirtual 104;		// update([BSS)V
 					getfield_a_this 11;		// reference library/KeyManager.sha256
 					aload 4;
 					sconst_0;
 					bspush 16;
 					getfield_a_this 7;		// reference library/KeyManager.hashBufRam
 					sconst_0;
-					invokevirtual 85;		// doFinal([BSS[BS)S
+					invokevirtual 87;		// doFinal([BSS[BS)S
 					pop;
 					sinc 5 1;
-				L3:	sload 5;
-					bspush 100;
-					if_scmplt L2;
-				L4:	getfield_a_this 7;		// reference library/KeyManager.hashBufRam
+					goto L1;
+				L3:	getfield_a_this 7;		// reference library/KeyManager.hashBufRam
 					sconst_0;
 					getfield_a_this 6;		// reference library/KeyManager.kekRam
 					sconst_0;
 					bspush 16;
-					invokestatic 101;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					invokestatic 105;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
 					pop;
 					return;
 		}
@@ -678,21 +698,21 @@
 					getfield_a_this 13;		// reference library/KeyManager.aesEcb
 					getfield_a_this 12;		// reference library/KeyManager.aesKey
 					sconst_2;
-					invokevirtual 115;		// init(Ljavacard/security/Key;B)V
+					invokevirtual 106;		// init(Ljavacard/security/Key;B)V
 					getfield_a_this 13;		// reference library/KeyManager.aesEcb
 					getfield_a_this 5;		// reference library/KeyManager.dekRam
 					sconst_0;
 					bspush 16;
 					getfield_a_this 8;		// reference library/KeyManager.wrapTmpRam
 					sconst_0;
-					invokevirtual 116;		// doFinal([BSS[BS)S
+					invokevirtual 124;		// doFinal([BSS[BS)S
 					pop;
 					getfield_a_this 8;		// reference library/KeyManager.wrapTmpRam
 					sconst_0;
 					aload_1;
 					sconst_0;
 					bspush 16;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
 					return;
 		}
@@ -708,14 +728,14 @@
 					getfield_a_this 13;		// reference library/KeyManager.aesEcb
 					getfield_a_this 12;		// reference library/KeyManager.aesKey
 					sconst_1;
-					invokevirtual 115;		// init(Ljavacard/security/Key;B)V
+					invokevirtual 106;		// init(Ljavacard/security/Key;B)V
 					getfield_a_this 13;		// reference library/KeyManager.aesEcb
 					aload_1;
 					sconst_0;
 					bspush 16;
 					getfield_a_this 5;		// reference library/KeyManager.dekRam
 					sconst_0;
-					invokevirtual 116;		// doFinal([BSS[BS)S
+					invokevirtual 124;		// doFinal([BSS[BS)S
 					pop;
 					return;
 		}
@@ -725,26 +745,26 @@
 			.locals 0;
 
 				L0:	getfield_a_this 11;		// reference library/KeyManager.sha256
-					invokevirtual 84;		// reset()V
+					invokevirtual 86;		// reset()V
 					getfield_a_this 11;		// reference library/KeyManager.sha256
 					getfield_a_this 5;		// reference library/KeyManager.dekRam
 					sconst_0;
 					bspush 16;
 					getfield_a_this 7;		// reference library/KeyManager.hashBufRam
 					sconst_0;
-					invokevirtual 85;		// doFinal([BSS[BS)S
+					invokevirtual 87;		// doFinal([BSS[BS)S
 					pop;
 					getfield_a_this 7;		// reference library/KeyManager.hashBufRam
 					sconst_0;
 					getfield_a_this 4;		// reference library/KeyManager.keyCheckVal
 					sconst_0;
 					sconst_4;
-					invokestatic 117;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+					invokestatic 125;		// javacard/framework/Util.arrayCompare([BS[BSS)B
 					ifeq L2;
 				L1:	aload_0;
-					invokevirtual 118;		// clearSession()V
+					invokevirtual 126;		// clearSession()V
 					sspush 28416;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L2:	return;
 		}
 
@@ -757,6 +777,7 @@
 			private PinManager pinManager 1;		// Llibrary/PinManager;
 			private ProfileStore profileStore 2;		// Llibrary/ProfileStore;
 			private PhotoStore photoStore 3;		// Llibrary/PhotoStore;
+			private byte[] commandData 4;		// [B
 			public static final byte CLA_LIB = -128;		// B
 			public static final byte INS_ISSUE_CARD = 1;		// B
 			public static final byte INS_GET_STATUS = 4;		// B
@@ -774,6 +795,7 @@
 			private static final short ISS_POLICY = 23;		// S
 			private static final short ISS_PROFILE = 31;		// S
 			private static final short ISS_LENGTH = 131;		// S
+			private static final short MAX_COMMAND_DATA = 240;		// S
 		}
 
 		.publicMethodTable 4 {
@@ -795,17 +817,17 @@
 			.locals 0;
 
 				L0:	aload_0;
-					invokespecial 120;		// javacard/framework/Applet.<init>()V
+					invokespecial 128;		// javacard/framework/Applet.<init>()V
 					aload_0;
-					new 121;		// library/KeyManager
+					new 129;		// library/KeyManager
 					dup;
-					invokespecial 122;		// library/KeyManager.<init>()V
+					invokespecial 130;		// library/KeyManager.<init>()V
 					putfield_a 14;		// reference library/LibraryApplet.keyManager
 					aload_0;
-					new 124;		// library/PinManager
+					new 132;		// library/PinManager
 					dup;
 					getfield_a_this 14;		// reference library/LibraryApplet.keyManager
-					invokespecial 43;		// library/PinManager.<init>(Llibrary/KeyManager;)V
+					invokespecial 133;		// library/PinManager.<init>(Llibrary/KeyManager;)V
 					putfield_a 15;		// reference library/LibraryApplet.pinManager
 					aload_0;
 					new 45;		// library/ProfileStore
@@ -819,6 +841,11 @@
 					getfield_a_this 14;		// reference library/LibraryApplet.keyManager
 					invokespecial 49;		// library/PhotoStore.<init>(Llibrary/KeyManager;)V
 					putfield_a 17;		// reference library/LibraryApplet.photoStore
+					aload_0;
+					sspush 240;
+					sconst_2;
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 18;		// reference library/LibraryApplet.commandData
 					return;
 		}
 
@@ -826,9 +853,9 @@
 			.stack 5;
 			.locals 0;
 
-				L0:	new 51;		// library/LibraryApplet
+				L0:	new 52;		// library/LibraryApplet
 					dup;
-					invokespecial 52;		// library/LibraryApplet.<init>()V
+					invokespecial 53;		// library/LibraryApplet.<init>()V
 					aload_0;
 					sload_1;
 					sconst_1;
@@ -836,7 +863,7 @@
 					aload_0;
 					sload_1;
 					baload;
-					invokevirtual 53;		// register([BSB)V
+					invokevirtual 54;		// register([BSB)V
 					return;
 		}
 
@@ -845,22 +872,24 @@
 			.locals 0;
 
 				L0:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 54;		// endSession()V
+					invokevirtual 55;		// endSession()V
 					return;
 		}
 
 		.method public process(Ljavacard/framework/APDU;)V 7 {
-			.stack 2;
-			.locals 1;
+			.stack 3;
+			.locals 3;
 
 			.descriptor	Ljavacard/framework/APDU;	3.10;
 
 				L0:	aload_0;
-					invokevirtual 55;		// selectingApplet()Z
+					invokespecial 56;		// library/LibraryApplet.clearCommandData()V
+					aload_0;
+					invokevirtual 57;		// selectingApplet()Z
 					ifeq L2;
 				L1:	return;
 				L2:	aload_1;
-					invokevirtual 56;		// getBuffer()[B
+					invokevirtual 58;		// getBuffer()[B
 					astore_2;
 				L3:	aload_2;
 					sconst_0;
@@ -868,145 +897,211 @@
 					bspush -128;
 					if_scmpeq L5;
 				L4:	sspush 28160;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L5:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 57;		// checkNotDestroyed()V
-					aload_2;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	aload_2;
 					sconst_1;
 					baload;
-					slookupswitch L15 9 1 L6 4 L7 32 L8 36 L9 44 L10 48 L11 49 L12 50 L13 51 L14;
-				L6:	aload_0;
-					aload_1;
-					invokespecial 58;		// library/LibraryApplet.issueCard(Ljavacard/framework/APDU;)V
-					goto_w L16;
+					sstore_3;
+				L6:	sload_3;
+					sconst_4;
+					if_scmpeq L8;
 				L7:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					invokevirtual 59;		// checkNotDestroyed()V
+				L8:	sload_3;
+					bspush 50;
+					if_scmpeq L13;
+				L9:	sload_3;
+					bspush 51;
+					if_scmpeq L13;
+				L10:	aload_2;
+					sconst_2;
+					baload;
+					ifne L12;
+				L11:	aload_2;
+					sconst_3;
+					baload;
+					ifeq L13;
+				L12:	sspush 27270;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L13:	aload_0;
 					aload_1;
-					invokevirtual 59;		// getStatus(Ljavacard/framework/APDU;)V
-					goto L16;
+					sload_3;
+					invokespecial 60;		// library/LibraryApplet.dispatch(Ljavacard/framework/APDU;B)V
+				L14:	sload_3;
+					bspush 50;
+					if_scmpeq L20;
+				L15:	aload_0;
+					invokespecial 56;		// library/LibraryApplet.clearCommandData()V
+					goto L20;
+				L16:	astore 4;
+				L17:	sload_3;
+					bspush 50;
+					if_scmpeq L19;
+				L18:	aload_0;
+					invokespecial 56;		// library/LibraryApplet.clearCommandData()V
+				L19:	aload 4;
+					athrow;
+				L20:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L13 L14 L16 0;
+				L16 L17 L16 0;
+			}
+		}
+
+		.method private clearCommandData()V {
+			.stack 4;
+			.locals 0;
+
+				L0:	getfield_a_this 18;		// reference library/LibraryApplet.commandData
+					sconst_0;
+					sspush 240;
+					sconst_0;
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					return;
+		}
+
+		.method private dispatch(Ljavacard/framework/APDU;B)V {
+			.stack 3;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	sload_2;
+					slookupswitch L10 9 1 L1 4 L2 32 L3 36 L4 44 L5 48 L6 49 L7 50 L8 51 L9;
+				L1:	aload_0;
+					aload_1;
+					invokespecial 61;		// library/LibraryApplet.issueCard(Ljavacard/framework/APDU;)V
+					goto_w L11;
+				L2:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					aload_1;
+					invokevirtual 62;		// getStatus(Ljavacard/framework/APDU;)V
+					goto_w L11;
+				L3:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					aload_1;
+					getfield_a_this 18;		// reference library/LibraryApplet.commandData
+					invokevirtual 63;		// verifyPin(Ljavacard/framework/APDU;[B)V
+					goto L11;
+				L4:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					aload_1;
+					getfield_a_this 18;		// reference library/LibraryApplet.commandData
+					invokevirtual 64;		// changePin(Ljavacard/framework/APDU;[B)V
+					goto L11;
+				L5:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					aload_1;
+					getfield_a_this 18;		// reference library/LibraryApplet.commandData
+					invokevirtual 65;		// unblock(Ljavacard/framework/APDU;[B)V
+					goto L11;
+				L6:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					invokevirtual 66;		// requireActive()V
+					getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					invokevirtual 67;		// requireVerified()V
+					getfield_a_this 16;		// reference library/LibraryApplet.profileStore
+					aload_1;
+					invokevirtual 68;		// getInfo(Ljavacard/framework/APDU;)V
+					goto L11;
+				L7:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					invokevirtual 66;		// requireActive()V
+					getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					invokevirtual 67;		// requireVerified()V
+					getfield_a_this 16;		// reference library/LibraryApplet.profileStore
+					aload_1;
+					getfield_a_this 18;		// reference library/LibraryApplet.commandData
+					invokevirtual 69;		// setInfo(Ljavacard/framework/APDU;[B)V
+					goto L11;
 				L8:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					invokevirtual 66;		// requireActive()V
+					getfield_a_this 15;		// reference library/LibraryApplet.pinManager
+					invokevirtual 67;		// requireVerified()V
+					getfield_a_this 17;		// reference library/LibraryApplet.photoStore
 					aload_1;
-					invokevirtual 60;		// verifyPin(Ljavacard/framework/APDU;)V
-					goto L16;
+					getfield_a_this 18;		// reference library/LibraryApplet.commandData
+					invokevirtual 70;		// getPhoto(Ljavacard/framework/APDU;[B)V
+					goto L11;
 				L9:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					aload_1;
-					invokevirtual 61;		// changePin(Ljavacard/framework/APDU;)V
-					goto L16;
-				L10:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					aload_1;
-					invokevirtual 62;		// unblock(Ljavacard/framework/APDU;)V
-					goto L16;
-				L11:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 63;		// requireActive()V
+					invokevirtual 66;		// requireActive()V
 					getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 64;		// requireVerified()V
-					getfield_a_this 16;		// reference library/LibraryApplet.profileStore
-					aload_1;
-					invokevirtual 65;		// getInfo(Ljavacard/framework/APDU;)V
-					goto L16;
-				L12:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 63;		// requireActive()V
-					getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 64;		// requireVerified()V
-					getfield_a_this 16;		// reference library/LibraryApplet.profileStore
-					aload_1;
-					invokevirtual 66;		// setInfo(Ljavacard/framework/APDU;)V
-					goto L16;
-				L13:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 63;		// requireActive()V
-					getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 64;		// requireVerified()V
+					invokevirtual 67;		// requireVerified()V
 					getfield_a_this 17;		// reference library/LibraryApplet.photoStore
 					aload_1;
-					invokevirtual 67;		// getPhoto(Ljavacard/framework/APDU;)V
-					goto L16;
-				L14:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 63;		// requireActive()V
-					getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 64;		// requireVerified()V
-					getfield_a_this 17;		// reference library/LibraryApplet.photoStore
-					aload_1;
-					invokevirtual 68;		// setPhoto(Ljavacard/framework/APDU;)V
-					goto L16;
-				L15:	sspush 27904;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L16:	return;
+					getfield_a_this 18;		// reference library/LibraryApplet.commandData
+					invokevirtual 71;		// setPhoto(Ljavacard/framework/APDU;[B)V
+					goto L11;
+				L10:	sspush 27904;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L11:	return;
 		}
 
 		.method private issueCard(Ljavacard/framework/APDU;)V {
 			.stack 6;
-			.locals 6;
+			.locals 3;
 
 			.descriptor	Ljavacard/framework/APDU;	3.10;
 
 				L0:	getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 69;		// requireBlank()V
+					invokevirtual 72;		// requireBlank()V
 					aload_1;
-					invokevirtual 56;		// getBuffer()[B
-					astore_2;
-				L1:	aload_1;
-					invokestatic 70;		// library/PinManager.readData(Ljavacard/framework/APDU;)S
-					sstore_3;
-				L2:	sload_3;
+					getfield_a_this 18;		// reference library/LibraryApplet.commandData
 					sspush 131;
-					if_scmpeq L4;
-				L3:	sspush 26368;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L4:	sconst_5;
-					sstore 4;
-				L5:	aload_2;
-					sload 4;
+					sspush 131;
+					invokestatic 73;		// library/PinManager.readData(Ljavacard/framework/APDU;[BSS)S
+					pop;
+					getfield_a_this 18;		// reference library/LibraryApplet.commandData
+					astore_2;
+				L1:	aload_2;
 					bspush 8;
-					sadd;
 					baload;
 					sspush 255;
 					sand;
-					sstore 5;
-				L6:	sload 4;
+					sstore_3;
+				L2:	aload_2;
 					bspush 9;
-					sadd;
-					sstore 6;
-				L7:	sload 4;
-					bspush 15;
-					sadd;
-					sstore 7;
-				L8:	aload_2;
-					sload 6;
-					sload 5;
+					sload_3;
 					sconst_4;
 					bspush 6;
-					invokestatic 71;		// library/PinManager.isDigits([BSSSS)Z
-					ifeq L10;
-				L9:	aload_2;
-					sload 7;
+					invokestatic 74;		// library/PinManager.isDigits([BSSSS)Z
+					ifeq L4;
+				L3:	aload_2;
+					bspush 15;
 					bspush 8;
 					bspush 8;
 					bspush 8;
-					invokestatic 71;		// library/PinManager.isDigits([BSSSS)Z
-					ifne L11;
-				L10:	sspush 27264;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L11:	invokestatic 72;		// javacard/framework/JCSystem.beginTransaction()V
+					invokestatic 74;		// library/PinManager.isDigits([BSSSS)Z
+					ifne L5;
+				L4:	sspush 27264;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	bspush 9;
+					sload_3;
+					sadd;
+					sstore 4;
+				L6:	sload 4;
+					bspush 15;
+					if_scmpge L10;
+				L7:	aload_2;
+					sload 4;
+					baload;
+					ifeq L9;
+				L8:	sspush 27264;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L9:	sinc 4 1;
+					goto L6;
+				L10:	invokestatic 75;		// javacard/framework/JCSystem.beginTransaction()V
 					getfield_a_this 15;		// reference library/LibraryApplet.pinManager
 					aload_2;
-					sload 4;
 					sconst_0;
-					sadd;
-					sload 6;
-					sload 5;
-					sload 7;
-					invokevirtual 73;		// setupFromIssue([BSSSS)V
+					bspush 9;
+					sload_3;
+					bspush 15;
+					invokevirtual 76;		// setupFromIssue([BSSSS)V
 					getfield_a_this 16;		// reference library/LibraryApplet.profileStore
 					aload_2;
-					sload 4;
 					bspush 23;
-					sadd;
-					sload 4;
 					bspush 31;
-					sadd;
-					invokevirtual 74;		// saveIssueData([BSS)V
-					invokestatic 75;		// javacard/framework/JCSystem.commitTransaction()V
+					invokevirtual 77;		// saveIssueData([BSS)V
+					invokestatic 78;		// javacard/framework/JCSystem.commitTransaction()V
 					getfield_a_this 15;		// reference library/LibraryApplet.pinManager
-					invokevirtual 54;		// endSession()V
+					invokevirtual 55;		// endSession()V
 					return;
 		}
 
@@ -1037,8 +1132,8 @@
 
 		.publicMethodTable 1 {
 			equals(Ljava/lang/Object;)Z;
-			setPhoto(Ljavacard/framework/APDU;)V;
-			getPhoto(Ljavacard/framework/APDU;)V;
+			setPhoto(Ljavacard/framework/APDU;[B)V;
+			getPhoto(Ljavacard/framework/APDU;[B)V;
 		}
 
 		.packageMethodTable 0 {
@@ -1052,337 +1147,337 @@
 					invokespecial 44;		// java/lang/Object.<init>()V
 					aload_0;
 					aload_1;
-					putfield_a 18;		// reference library/PhotoStore.keys
+					putfield_a 19;		// reference library/PhotoStore.keys
 					aload_0;
 					sspush 3104;
 					newarray 11;
-					putfield_a 19;		// reference library/PhotoStore.photo
+					putfield_a 20;		// reference library/PhotoStore.photo
 					aload_0;
 					sconst_0;
-					putfield_b 20;		// boolean library/PhotoStore.photoValid
+					putfield_b 21;		// boolean library/PhotoStore.photoValid
 					aload_0;
 					sspush 240;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
-					putfield_a 21;		// reference library/PhotoStore.workBuf
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 22;		// reference library/PhotoStore.workBuf
 					aload_0;
 					sspush 240;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
-					putfield_a 22;		// reference library/PhotoStore.cipherBuf
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 23;		// reference library/PhotoStore.cipherBuf
 					aload_0;
 					bspush 16;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
-					putfield_a 23;		// reference library/PhotoStore.ivRam
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 24;		// reference library/PhotoStore.ivRam
 					aload_0;
 					sconst_2;
 					sconst_2;
-					invokestatic 82;		// javacard/framework/JCSystem.makeTransientShortArray(SB)[S
-					putfield_a 24;		// reference library/PhotoStore.upload
+					invokestatic 85;		// javacard/framework/JCSystem.makeTransientShortArray(SB)[S
+					putfield_a 25;		// reference library/PhotoStore.upload
 					aload_0;
 					bspush 14;
 					sspush 128;
 					sconst_0;
 					invokestatic 47;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
 					checkcast 0 50;		// T_CLASSORINTERFACE javacard/security/AESKey
-					putfield_a 25;		// reference library/PhotoStore.aesKey
+					putfield_a 26;		// reference library/PhotoStore.aesKey
 					aload_0;
 					bspush 13;
 					sconst_0;
-					invokestatic 77;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
-					putfield_a 26;		// reference library/PhotoStore.aesCbc
+					invokestatic 79;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
+					putfield_a 27;		// reference library/PhotoStore.aesCbc
 					aload_0;
 					sconst_2;
-					invokestatic 76;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
-					putfield_a 27;		// reference library/PhotoStore.randomData
+					invokestatic 51;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
+					putfield_a 28;		// reference library/PhotoStore.randomData
 					return;
 		}
 
-		.method public setPhoto(Ljavacard/framework/APDU;)V 1 {
+		.method public setPhoto(Ljavacard/framework/APDU;[B)V 1 {
 			.stack 6;
-			.locals 9;
+			.locals 8;
 
 			.descriptor	Ljavacard/framework/APDU;	3.10;
 
-				L0:	aload_1;
-					invokevirtual 56;		// getBuffer()[B
-					astore_2;
-				L1:	aload_0;
-					aload_2;
-					invokespecial 87;		// library/PhotoStore.blockIndex([B)S
+				L0:	aload_0;
+					aload_1;
+					invokevirtual 58;		// getBuffer()[B
+					invokespecial 90;		// library/PhotoStore.blockIndex([B)S
 					sstore_3;
-				L2:	aload_1;
-					invokestatic 70;		// library/PinManager.readData(Ljavacard/framework/APDU;)S
-					sstore 4;
-				L3:	sconst_5;
-					sstore 5;
-				L4:	sload 4;
+				L1:	aload_1;
+					aload_2;
 					sconst_1;
-					if_scmplt L6;
-				L5:	sload 4;
 					sspush 240;
-					if_scmple L7;
-				L6:	sspush 26368;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L7:	sload_3;
-					ifne L18;
-				L8:	sload 4;
+					invokestatic 73;		// library/PinManager.readData(Ljavacard/framework/APDU;[BSS)S
+					sstore 4;
+				L2:	sconst_0;
+					sstore 5;
+				L3:	sload_3;
+					ifne L14;
+				L4:	sload 4;
 					sconst_2;
-					if_scmpge L10;
-				L9:	sspush 26368;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L10:	aload_2;
+					if_scmpge L6;
+				L5:	sspush 26368;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L6:	aload_2;
 					sload 5;
-					invokestatic 88;		// javacard/framework/Util.getShort([BS)S
+					invokestatic 91;		// javacard/framework/Util.getShort([BS)S
 					sstore 7;
-				L11:	sload 7;
-					iflt L13;
-				L12:	sload 7;
+				L7:	sload 7;
+					iflt L9;
+				L8:	sload 7;
 					sspush 3072;
-					if_scmple L14;
-				L13:	sspush 27268;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L14:	sload 7;
-					ifne L16;
-				L15:	sspush 27264;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L16:	sload 7;
+					if_scmple L10;
+				L9:	sspush 27268;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L10:	sload 7;
+					ifne L12;
+				L11:	sspush 27264;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	sload 7;
 					sconst_2;
 					sadd;
 					sstore 6;
-				L17:	goto L22;
-				L18:	getfield_a_this 24;		// reference library/PhotoStore.upload
+				L13:	goto L18;
+				L14:	getfield_a_this 25;		// reference library/PhotoStore.upload
 					sconst_1;
 					saload;
 					sstore 6;
-				L19:	sload 6;
-					ifeq L21;
-				L20:	sload_3;
-					getfield_a_this 24;		// reference library/PhotoStore.upload
+				L15:	sload 6;
+					ifeq L17;
+				L16:	sload_3;
+					getfield_a_this 25;		// reference library/PhotoStore.upload
 					sconst_0;
 					saload;
-					if_scmpeq L22;
-				L21:	sspush 27013;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L22:	sload_3;
+					if_scmpeq L18;
+				L17:	sspush 27013;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L18:	sload_3;
 					sspush 240;
 					smul;
 					sstore 7;
-				L23:	sload 6;
+				L19:	sload 6;
 					sload 7;
 					ssub;
 					sstore 8;
-				L24:	sload 8;
+				L20:	sload 8;
 					sspush 240;
-					if_scmple L26;
-				L25:	sspush 240;
+					if_scmple L22;
+				L21:	sspush 240;
 					sstore 8;
-				L26:	sload 4;
+				L22:	sload 4;
 					sload 8;
-					if_scmpeq L28;
-				L27:	sspush 26368;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L28:	sload_3;
-					ifne L30;
-				L29:	getfield_a_this 27;		// reference library/PhotoStore.randomData
-					getfield_a_this 23;		// reference library/PhotoStore.ivRam
+					if_scmpeq L24;
+				L23:	sspush 26368;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L24:	sload_3;
+					ifne L26;
+				L25:	getfield_a_this 28;		// reference library/PhotoStore.randomData
+					getfield_a_this 24;		// reference library/PhotoStore.ivRam
 					sconst_0;
 					bspush 16;
-					invokevirtual 79;		// generateData([BSS)V
-					goto L31;
-				L30:	getfield_a_this 19;		// reference library/PhotoStore.photo
+					invokevirtual 81;		// generateData([BSS)V
+					goto L27;
+				L26:	getfield_a_this 20;		// reference library/PhotoStore.photo
 					sload 7;
-					getfield_a_this 23;		// reference library/PhotoStore.ivRam
+					getfield_a_this 24;		// reference library/PhotoStore.ivRam
 					sconst_0;
 					bspush 16;
-					invokestatic 101;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					invokestatic 105;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
 					pop;
-				L31:	aload_0;
+				L27:	aload_0;
 					sload 4;
-					invokespecial 89;		// library/PhotoStore.roundUp16(S)S
+					invokespecial 92;		// library/PhotoStore.roundUp16(S)S
 					sstore 9;
-				L32:	getfield_a_this 21;		// reference library/PhotoStore.workBuf
+				L28:	getfield_a_this 22;		// reference library/PhotoStore.workBuf
 					sconst_0;
 					sspush 240;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
 					aload_2;
 					sload 5;
-					getfield_a_this 21;		// reference library/PhotoStore.workBuf
+					getfield_a_this 22;		// reference library/PhotoStore.workBuf
 					sconst_0;
 					sload 4;
-					invokestatic 101;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					invokestatic 105;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
 					pop;
-					getfield_a_this 25;		// reference library/PhotoStore.aesKey
-					getfield_a_this 18;		// reference library/PhotoStore.keys
-					invokevirtual 90;		// dek()[B
+					getfield_a_this 26;		// reference library/PhotoStore.aesKey
+					getfield_a_this 19;		// reference library/PhotoStore.keys
+					invokevirtual 93;		// dek()[B
 					sconst_0;
 					invokeinterface 3 50 4;		// javacard/security/AESKey
-					getfield_a_this 26;		// reference library/PhotoStore.aesCbc
-					getfield_a_this 25;		// reference library/PhotoStore.aesKey
+					getfield_a_this 27;		// reference library/PhotoStore.aesCbc
+					getfield_a_this 26;		// reference library/PhotoStore.aesKey
 					sconst_2;
-					getfield_a_this 23;		// reference library/PhotoStore.ivRam
+					getfield_a_this 24;		// reference library/PhotoStore.ivRam
 					sconst_0;
 					bspush 16;
-					invokevirtual 91;		// init(Ljavacard/security/Key;B[BSS)V
-					getfield_a_this 26;		// reference library/PhotoStore.aesCbc
-					getfield_a_this 21;		// reference library/PhotoStore.workBuf
+					invokevirtual 94;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 27;		// reference library/PhotoStore.aesCbc
+					getfield_a_this 22;		// reference library/PhotoStore.workBuf
 					sconst_0;
 					sload 9;
-					getfield_a_this 22;		// reference library/PhotoStore.cipherBuf
+					getfield_a_this 23;		// reference library/PhotoStore.cipherBuf
 					sconst_0;
-					invokevirtual 116;		// doFinal([BSS[BS)S
+					invokevirtual 124;		// doFinal([BSS[BS)S
 					pop;
 					sload 7;
 					sload 4;
 					sadd;
 					sload 6;
-					if_scmpne L34;
-				L33:	sconst_1;
-					goto L35;
-				L34:	sconst_0;
-				L35:	sstore 10;
-				L36:	invokestatic 72;		// javacard/framework/JCSystem.beginTransaction()V
+					if_scmpne L30;
+				L29:	sconst_1;
+					goto L31;
+				L30:	sconst_0;
+				L31:	sstore 10;
+				L32:	invokestatic 75;		// javacard/framework/JCSystem.beginTransaction()V
 					sload_3;
-					ifne L38;
-				L37:	aload_0;
+					ifne L34;
+				L33:	aload_0;
 					sconst_0;
-					putfield_b 20;		// boolean library/PhotoStore.photoValid
-					getfield_a_this 23;		// reference library/PhotoStore.ivRam
+					putfield_b 21;		// boolean library/PhotoStore.photoValid
+					getfield_a_this 24;		// reference library/PhotoStore.ivRam
 					sconst_0;
-					getfield_a_this 19;		// reference library/PhotoStore.photo
+					getfield_a_this 20;		// reference library/PhotoStore.photo
 					sconst_0;
 					bspush 16;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
-				L38:	getfield_a_this 22;		// reference library/PhotoStore.cipherBuf
+				L34:	getfield_a_this 23;		// reference library/PhotoStore.cipherBuf
 					sconst_0;
-					getfield_a_this 19;		// reference library/PhotoStore.photo
+					getfield_a_this 20;		// reference library/PhotoStore.photo
 					bspush 16;
 					sload 7;
 					sadd;
 					sload 9;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
 					sload 10;
-					ifeq L40;
-				L39:	aload_0;
+					ifeq L36;
+				L35:	aload_0;
 					sconst_1;
-					putfield_b 20;		// boolean library/PhotoStore.photoValid
-				L40:	invokestatic 75;		// javacard/framework/JCSystem.commitTransaction()V
+					putfield_b 21;		// boolean library/PhotoStore.photoValid
+				L36:	invokestatic 78;		// javacard/framework/JCSystem.commitTransaction()V
 					sload 10;
-					ifeq L42;
-				L41:	getfield_a_this 24;		// reference library/PhotoStore.upload
+					ifeq L38;
+				L37:	getfield_a_this 25;		// reference library/PhotoStore.upload
 					sconst_0;
 					sconst_0;
 					sastore;
-					getfield_a_this 24;		// reference library/PhotoStore.upload
+					getfield_a_this 25;		// reference library/PhotoStore.upload
 					sconst_1;
 					sconst_0;
 					sastore;
-					goto L43;
-				L42:	getfield_a_this 24;		// reference library/PhotoStore.upload
+					goto L39;
+				L38:	getfield_a_this 25;		// reference library/PhotoStore.upload
 					sconst_0;
 					sload_3;
 					sconst_1;
 					sadd;
 					sastore;
-					getfield_a_this 24;		// reference library/PhotoStore.upload
+					getfield_a_this 25;		// reference library/PhotoStore.upload
 					sconst_1;
 					sload 6;
 					sastore;
-				L43:	aload_0;
-					invokespecial 92;		// library/PhotoStore.wipe()V
+				L39:	aload_0;
+					invokespecial 95;		// library/PhotoStore.wipe()V
 					return;
 		}
 
-		.method public getPhoto(Ljavacard/framework/APDU;)V 2 {
+		.method public getPhoto(Ljavacard/framework/APDU;[B)V 2 {
 			.stack 6;
 			.locals 7;
 
 			.descriptor	Ljavacard/framework/APDU;	3.10;
 
 				L0:	aload_1;
-					invokevirtual 56;		// getBuffer()[B
-					astore_2;
+					invokevirtual 58;		// getBuffer()[B
+					astore_3;
 				L1:	aload_0;
-					aload_2;
-					invokespecial 87;		// library/PhotoStore.blockIndex([B)S
-					sstore_3;
-				L2:	getfield_b_this 20;		// boolean library/PhotoStore.photoValid
+					aload_3;
+					invokespecial 90;		// library/PhotoStore.blockIndex([B)S
+					sstore 4;
+				L2:	getfield_b_this 21;		// boolean library/PhotoStore.photoValid
 					ifne L4;
 				L3:	sspush 27272;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L4:	aload_0;
-					invokespecial 93;		// library/PhotoStore.readImageLength()S
+					invokespecial 96;		// library/PhotoStore.readImageLength()S
 					sconst_2;
 					sadd;
-					sstore 4;
-				L5:	sload_3;
+					sstore 5;
+				L5:	sload 4;
 					sspush 240;
 					smul;
-					sstore 5;
-				L6:	sload 5;
-					sload 4;
+					sstore 6;
+				L6:	sload 6;
+					sload 5;
 					if_scmplt L8;
 				L7:	sspush 27270;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L8:	sload 4;
-					sload 5;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L8:	sload 5;
+					sload 6;
 					ssub;
-					sstore 6;
-				L9:	sload 6;
+					sstore 7;
+				L9:	sload 7;
 					sspush 240;
 					if_scmple L11;
 				L10:	sspush 240;
-					sstore 6;
-				L11:	aload_0;
-					sload 6;
-					invokespecial 89;		// library/PhotoStore.roundUp16(S)S
 					sstore 7;
-				L12:	sload_3;
+				L11:	aload_0;
+					sload 7;
+					invokespecial 92;		// library/PhotoStore.roundUp16(S)S
+					sstore 8;
+				L12:	sload 4;
 					ifne L14;
 				L13:	sconst_0;
 					goto L15;
-				L14:	sload 5;
-				L15:	sstore 8;
-				L16:	getfield_a_this 25;		// reference library/PhotoStore.aesKey
-					getfield_a_this 18;		// reference library/PhotoStore.keys
-					invokevirtual 90;		// dek()[B
+				L14:	sload 6;
+				L15:	sstore 9;
+				L16:	getfield_a_this 26;		// reference library/PhotoStore.aesKey
+					getfield_a_this 19;		// reference library/PhotoStore.keys
+					invokevirtual 93;		// dek()[B
 					sconst_0;
 					invokeinterface 3 50 4;		// javacard/security/AESKey
-					getfield_a_this 26;		// reference library/PhotoStore.aesCbc
-					getfield_a_this 25;		// reference library/PhotoStore.aesKey
+					getfield_a_this 27;		// reference library/PhotoStore.aesCbc
+					getfield_a_this 26;		// reference library/PhotoStore.aesKey
 					sconst_1;
-					getfield_a_this 19;		// reference library/PhotoStore.photo
-					sload 8;
+					getfield_a_this 20;		// reference library/PhotoStore.photo
+					sload 9;
 					bspush 16;
-					invokevirtual 91;		// init(Ljavacard/security/Key;B[BSS)V
-					getfield_a_this 26;		// reference library/PhotoStore.aesCbc
-					getfield_a_this 19;		// reference library/PhotoStore.photo
+					invokevirtual 94;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 27;		// reference library/PhotoStore.aesCbc
+					getfield_a_this 20;		// reference library/PhotoStore.photo
 					bspush 16;
-					sload 5;
+					sload 6;
 					sadd;
-					sload 7;
-					getfield_a_this 21;		// reference library/PhotoStore.workBuf
+					sload 8;
+					getfield_a_this 22;		// reference library/PhotoStore.workBuf
 					sconst_0;
-					invokevirtual 116;		// doFinal([BSS[BS)S
+					invokevirtual 124;		// doFinal([BSS[BS)S
 					pop;
-					getfield_a_this 21;		// reference library/PhotoStore.workBuf
+					aload_1;
+					invokevirtual 97;		// setOutgoing()S
+					pop;
+					aload_1;
+					sload 7;
+					invokevirtual 98;		// setOutgoingLength(S)V
+					getfield_a_this 22;		// reference library/PhotoStore.workBuf
 					sconst_0;
 					aload_2;
 					sconst_0;
-					sload 6;
-					invokestatic 101;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					sload 7;
+					invokestatic 105;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
 					pop;
 					aload_0;
-					invokespecial 92;		// library/PhotoStore.wipe()V
+					invokespecial 95;		// library/PhotoStore.wipe()V
 					aload_1;
+					aload_2;
 					sconst_0;
-					sload 6;
-					invokevirtual 94;		// setOutgoingAndSend(SS)V
+					sload 7;
+					invokevirtual 99;		// sendBytesLong([BSS)V
 					return;
 		}
 
@@ -1392,7 +1487,7 @@
 
 				L0:	aload_1;
 					sconst_2;
-					invokestatic 88;		// javacard/framework/Util.getShort([BS)S
+					invokestatic 91;		// javacard/framework/Util.getShort([BS)S
 					sstore_2;
 				L1:	sload_2;
 					iflt L3;
@@ -1400,7 +1495,7 @@
 					bspush 12;
 					if_scmple L4;
 				L3:	sspush 27270;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L4:	sload_2;
 					sreturn;
 		}
@@ -1409,29 +1504,29 @@
 			.stack 6;
 			.locals 1;
 
-				L0:	getfield_a_this 25;		// reference library/PhotoStore.aesKey
-					getfield_a_this 18;		// reference library/PhotoStore.keys
-					invokevirtual 90;		// dek()[B
+				L0:	getfield_a_this 26;		// reference library/PhotoStore.aesKey
+					getfield_a_this 19;		// reference library/PhotoStore.keys
+					invokevirtual 93;		// dek()[B
 					sconst_0;
 					invokeinterface 3 50 4;		// javacard/security/AESKey
-					getfield_a_this 26;		// reference library/PhotoStore.aesCbc
-					getfield_a_this 25;		// reference library/PhotoStore.aesKey
+					getfield_a_this 27;		// reference library/PhotoStore.aesCbc
+					getfield_a_this 26;		// reference library/PhotoStore.aesKey
 					sconst_1;
-					getfield_a_this 19;		// reference library/PhotoStore.photo
+					getfield_a_this 20;		// reference library/PhotoStore.photo
 					sconst_0;
 					bspush 16;
-					invokevirtual 91;		// init(Ljavacard/security/Key;B[BSS)V
-					getfield_a_this 26;		// reference library/PhotoStore.aesCbc
-					getfield_a_this 19;		// reference library/PhotoStore.photo
+					invokevirtual 94;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 27;		// reference library/PhotoStore.aesCbc
+					getfield_a_this 20;		// reference library/PhotoStore.photo
 					bspush 16;
 					bspush 16;
-					getfield_a_this 21;		// reference library/PhotoStore.workBuf
+					getfield_a_this 22;		// reference library/PhotoStore.workBuf
 					sconst_0;
-					invokevirtual 116;		// doFinal([BSS[BS)S
+					invokevirtual 124;		// doFinal([BSS[BS)S
 					pop;
-					getfield_a_this 21;		// reference library/PhotoStore.workBuf
+					getfield_a_this 22;		// reference library/PhotoStore.workBuf
 					sconst_0;
-					invokestatic 88;		// javacard/framework/Util.getShort([BS)S
+					invokestatic 91;		// javacard/framework/Util.getShort([BS)S
 					sstore_1;
 				L1:	sload_1;
 					ifle L3;
@@ -1439,7 +1534,7 @@
 					sspush 3072;
 					if_scmple L4;
 				L3:	sspush 28416;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L4:	sload_1;
 					sreturn;
 		}
@@ -1462,17 +1557,17 @@
 			.stack 4;
 			.locals 0;
 
-				L0:	getfield_a_this 21;		// reference library/PhotoStore.workBuf
+				L0:	getfield_a_this 22;		// reference library/PhotoStore.workBuf
 					sconst_0;
 					sspush 240;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
-					getfield_a_this 22;		// reference library/PhotoStore.cipherBuf
+					getfield_a_this 23;		// reference library/PhotoStore.cipherBuf
 					sconst_0;
 					sspush 240;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
 					return;
 		}
@@ -1513,9 +1608,9 @@
 			requireVerified()V;
 			endSession()V;
 			setupFromIssue([BSSSS)V;
-			verifyPin(Ljavacard/framework/APDU;)V;
-			changePin(Ljavacard/framework/APDU;)V;
-			unblock(Ljavacard/framework/APDU;)V;
+			verifyPin(Ljavacard/framework/APDU;[B)V;
+			changePin(Ljavacard/framework/APDU;[B)V;
+			unblock(Ljavacard/framework/APDU;[B)V;
 			getStatus(Ljavacard/framework/APDU;)V;
 		}
 
@@ -1530,28 +1625,28 @@
 					invokespecial 44;		// java/lang/Object.<init>()V
 					aload_0;
 					aload_1;
-					putfield_a 28;		// reference library/PinManager.keys
+					putfield_a 29;		// reference library/PinManager.keys
 					aload_0;
-					new 96;		// javacard/framework/OwnerPIN
+					new 101;		// javacard/framework/OwnerPIN
 					dup;
 					sconst_3;
 					bspush 6;
-					invokespecial 97;		// javacard/framework/OwnerPIN.<init>(BB)V
-					putfield_a 29;		// reference library/PinManager.pin
+					invokespecial 102;		// javacard/framework/OwnerPIN.<init>(BB)V
+					putfield_a 30;		// reference library/PinManager.pin
 					aload_0;
-					new 96;		// javacard/framework/OwnerPIN
+					new 101;		// javacard/framework/OwnerPIN
 					dup;
 					sconst_5;
 					bspush 8;
-					invokespecial 97;		// javacard/framework/OwnerPIN.<init>(BB)V
-					putfield_a 30;		// reference library/PinManager.puk
+					invokespecial 102;		// javacard/framework/OwnerPIN.<init>(BB)V
+					putfield_a 31;		// reference library/PinManager.puk
 					aload_0;
 					bspush 8;
 					newarray 11;
-					putfield_a 31;		// reference library/PinManager.cardId
+					putfield_a 32;		// reference library/PinManager.cardId
 					aload_0;
 					sconst_0;
-					putfield_b 32;		// byte library/PinManager.state
+					putfield_b 33;		// byte library/PinManager.state
 					return;
 		}
 
@@ -1559,11 +1654,11 @@
 			.stack 2;
 			.locals 0;
 
-				L0:	getfield_b_this 32;		// byte library/PinManager.state
+				L0:	getfield_b_this 33;		// byte library/PinManager.state
 					sconst_3;
 					if_scmpne L2;
 				L1:	sspush 27011;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L2:	return;
 		}
 
@@ -1571,10 +1666,10 @@
 			.stack 1;
 			.locals 0;
 
-				L0:	getfield_b_this 32;		// byte library/PinManager.state
+				L0:	getfield_b_this 33;		// byte library/PinManager.state
 					ifeq L2;
 				L1:	sspush 27013;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L2:	return;
 		}
 
@@ -1582,16 +1677,16 @@
 			.stack 2;
 			.locals 0;
 
-				L0:	getfield_b_this 32;		// byte library/PinManager.state
+				L0:	getfield_b_this 33;		// byte library/PinManager.state
 					sconst_3;
 					if_scmpne L2;
 				L1:	sspush 27011;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L2:	getfield_b_this 32;		// byte library/PinManager.state
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_b_this 33;		// byte library/PinManager.state
 					sconst_1;
 					if_scmpeq L4;
 				L3:	sspush 27013;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L4:	return;
 		}
 
@@ -1599,11 +1694,11 @@
 			.stack 1;
 			.locals 0;
 
-				L0:	getfield_a_this 29;		// reference library/PinManager.pin
-					invokevirtual 102;		// isValidated()Z
+				L0:	getfield_a_this 30;		// reference library/PinManager.pin
+					invokevirtual 107;		// isValidated()Z
 					ifne L2;
 				L1:	sspush 27010;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L2:	return;
 		}
 
@@ -1611,43 +1706,94 @@
 			.stack 1;
 			.locals 0;
 
-				L0:	getfield_a_this 29;		// reference library/PinManager.pin
-					invokevirtual 103;		// reset()V
-					getfield_a_this 30;		// reference library/PinManager.puk
-					invokevirtual 103;		// reset()V
-					getfield_a_this 28;		// reference library/PinManager.keys
-					invokevirtual 118;		// clearSession()V
+				L0:	getfield_a_this 30;		// reference library/PinManager.pin
+					invokevirtual 108;		// reset()V
+					getfield_a_this 31;		// reference library/PinManager.puk
+					invokevirtual 108;		// reset()V
+					getfield_a_this 29;		// reference library/PinManager.keys
+					invokevirtual 126;		// clearSession()V
 					return;
 		}
 
-		.method public static readData(Ljavacard/framework/APDU;)S 1 {
-			.stack 2;
-			.locals 3;
+		.method static readData(Ljavacard/framework/APDU;[BSS)S {
+			.stack 5;
+			.locals 5;
 
 			.descriptor	Ljavacard/framework/APDU;	3.10;
 
 				L0:	aload_0;
-					invokevirtual 56;		// getBuffer()[B
-					astore_1;
-				L1:	aload_1;
-					sconst_4;
-					baload;
-					sspush 255;
-					sand;
-					sstore_2;
+					invokevirtual 58;		// getBuffer()[B
+					astore 4;
+				L1:	aload_0;
+					invokevirtual 109;		// setIncomingAndReceive()S
+					sstore 5;
 				L2:	aload_0;
-					invokevirtual 104;		// setIncomingAndReceive()S
-					sstore_3;
-				L3:	sload_3;
+					invokevirtual 110;		// getIncomingLength()S
+					sstore 6;
+				L3:	aload_0;
+					invokevirtual 111;		// getOffsetCdata()S
+					sstore 7;
+				L4:	sload 7;
+					sconst_5;
+					if_scmpne L8;
+				L5:	sload 6;
 					sload_2;
-					if_scmpeq L5;
-				L4:	sspush 26368;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L5:	sload_2;
+					if_scmplt L8;
+				L6:	sload 6;
+					sload_3;
+					if_scmpgt L8;
+				L7:	sload 6;
+					aload_1;
+					arraylength;
+					if_scmple L9;
+				L8:	sspush 26368;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L9:	sconst_0;
+					sstore 8;
+				L10:	sload 8;
+					sload 6;
+					if_scmpge L17;
+				L11:	sload 5;
+					ifle L14;
+				L12:	sload 5;
+					sload 6;
+					sload 8;
+					ssub;
+					if_scmpgt L14;
+				L13:	sload 5;
+					aload 4;
+					arraylength;
+					sload 7;
+					ssub;
+					if_scmple L15;
+				L14:	sspush 26368;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L15:	aload 4;
+					sload 7;
+					aload_1;
+					sload 8;
+					sload 5;
+					invokestatic 105;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					pop;
+					sload 8;
+					sload 5;
+					sadd;
+					sstore 8;
+					sload 8;
+					sload 6;
+					if_scmpge L10;
+				L16:	sconst_0;
+					sstore 7;
+					aload_0;
+					sload 7;
+					invokevirtual 112;		// receiveBytes(S)S
+					sstore 5;
+					goto L10;
+				L17:	sload 6;
 					sreturn;
 		}
 
-		.method public static isDigits([BSSSS)Z 2 {
+		.method public static isDigits([BSSSS)Z 1 {
 			.stack 3;
 			.locals 2;
 
@@ -1661,7 +1807,9 @@
 					sreturn;
 				L3:	sconst_0;
 					sstore 5;
-				L4:	goto L10;
+				L4:	sload 5;
+					sload_2;
+					if_scmpge L10;
 				L5:	aload_0;
 					sload_1;
 					sload 5;
@@ -1677,10 +1825,8 @@
 				L8:	sconst_0;
 					sreturn;
 				L9:	sinc 5 1;
-				L10:	sload 5;
-					sload_2;
-					if_scmplt L5;
-				L11:	sconst_1;
+					goto L4;
+				L10:	sconst_1;
 					sreturn;
 		}
 
@@ -1689,18 +1835,18 @@
 			.locals 1;
 
 				L0:	aload_0;
-					invokevirtual 54;		// endSession()V
-					getfield_a_this 29;		// reference library/PinManager.pin
-					invokevirtual 105;		// getTriesRemaining()B
+					invokevirtual 55;		// endSession()V
+					getfield_a_this 30;		// reference library/PinManager.pin
+					invokevirtual 113;		// getTriesRemaining()B
 					sstore_1;
 				L1:	sload_1;
 					ifne L3;
 				L2:	sspush 27011;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L3:	sspush 25536;
 					sload_1;
 					sadd;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 					return;
 		}
 
@@ -1710,129 +1856,129 @@
 
 				L0:	aload_1;
 					sload_2;
-					getfield_a_this 31;		// reference library/PinManager.cardId
+					getfield_a_this 32;		// reference library/PinManager.cardId
 					sconst_0;
 					bspush 8;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
-					getfield_a_this 29;		// reference library/PinManager.pin
+					getfield_a_this 30;		// reference library/PinManager.pin
 					aload_1;
 					sload_3;
 					sload 4;
 					s2b;
-					invokevirtual 106;		// update([BSB)V
-					getfield_a_this 30;		// reference library/PinManager.puk
+					invokevirtual 114;		// update([BSB)V
+					getfield_a_this 31;		// reference library/PinManager.puk
 					aload_1;
 					sload 5;
 					bspush 8;
-					invokevirtual 106;		// update([BSB)V
-					getfield_a_this 28;		// reference library/PinManager.keys
+					invokevirtual 114;		// update([BSB)V
+					getfield_a_this 29;		// reference library/PinManager.keys
 					aload_1;
 					sload_3;
 					sload 4;
 					sload 5;
 					bspush 8;
-					invokevirtual 107;		// onIssue([BSSSS)V
+					invokevirtual 115;		// onIssue([BSSSS)V
 					aload_0;
 					sconst_1;
-					putfield_b 32;		// byte library/PinManager.state
+					putfield_b 33;		// byte library/PinManager.state
 					return;
 		}
 
-		.method public verifyPin(Ljavacard/framework/APDU;)V 7 {
+		.method public verifyPin(Ljavacard/framework/APDU;[B)V 7 {
 			.stack 5;
-			.locals 4;
+			.locals 3;
 
 			.descriptor	Ljavacard/framework/APDU;	3.10;
 
 				L0:	aload_0;
-					invokevirtual 63;		// requireActive()V
+					invokevirtual 66;		// requireActive()V
 					aload_1;
-					invokevirtual 56;		// getBuffer()[B
-					astore_2;
-				L1:	aload_1;
-					invokestatic 70;		// library/PinManager.readData(Ljavacard/framework/APDU;)S
+					aload_2;
+					sconst_4;
+					bspush 6;
+					invokestatic 73;		// library/PinManager.readData(Ljavacard/framework/APDU;[BSS)S
 					sstore_3;
-				L2:	sconst_5;
+				L1:	sconst_0;
 					sstore 4;
-				L3:	aload_2;
+				L2:	aload_2;
 					sload 4;
 					sload_3;
 					sconst_4;
 					bspush 6;
-					invokestatic 71;		// library/PinManager.isDigits([BSSSS)Z
-					ifne L5;
-				L4:	sspush 27264;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L5:	getfield_a_this 29;		// reference library/PinManager.pin
-					invokevirtual 105;		// getTriesRemaining()B
-					ifne L7;
-				L6:	sspush 27011;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L7:	getfield_a_this 29;		// reference library/PinManager.pin
+					invokestatic 74;		// library/PinManager.isDigits([BSSSS)Z
+					ifne L4;
+				L3:	sspush 27264;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L4:	getfield_a_this 30;		// reference library/PinManager.pin
+					invokevirtual 113;		// getTriesRemaining()B
+					ifne L6;
+				L5:	sspush 27011;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L6:	getfield_a_this 30;		// reference library/PinManager.pin
 					aload_2;
 					sload 4;
 					sload_3;
 					s2b;
-					invokevirtual 109;		// check([BSB)Z
-					ifne L9;
-				L8:	aload_0;
-					invokespecial 110;		// library/PinManager.failPin()V
-				L9:	getfield_a_this 28;		// reference library/PinManager.keys
+					invokevirtual 117;		// check([BSB)Z
+					ifne L8;
+				L7:	aload_0;
+					invokespecial 118;		// library/PinManager.failPin()V
+				L8:	getfield_a_this 29;		// reference library/PinManager.keys
 					aload_2;
 					sload 4;
 					sload_3;
-					invokevirtual 111;		// onVerified([BSS)V
-				L10:	goto L13;
-				L11:	astore 5;
-				L12:	aload_0;
-					invokevirtual 54;		// endSession()V
+					invokevirtual 119;		// onVerified([BSS)V
+				L9:	goto L12;
+				L10:	astore 5;
+				L11:	aload_0;
+					invokevirtual 55;		// endSession()V
 					aload 5;
-					invokevirtual 112;		// getReason()S
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L13:	return;
+					invokevirtual 120;		// getReason()S
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	return;
 			.exceptionTable {
 				// start_block end_block handler_block catch_type_index
-				L9 L10 L11 108;
+				L8 L9 L10 116;
 			}
 		}
 
-		.method public changePin(Ljavacard/framework/APDU;)V 8 {
+		.method public changePin(Ljavacard/framework/APDU;[B)V 8 {
 			.stack 5;
-			.locals 7;
+			.locals 6;
 
 			.descriptor	Ljavacard/framework/APDU;	3.10;
 
 				L0:	aload_0;
-					invokevirtual 63;		// requireActive()V
+					invokevirtual 66;		// requireActive()V
 					aload_0;
-					invokevirtual 64;		// requireVerified()V
+					invokevirtual 67;		// requireVerified()V
 					aload_1;
-					invokevirtual 56;		// getBuffer()[B
-					astore_2;
-				L1:	aload_1;
-					invokestatic 70;		// library/PinManager.readData(Ljavacard/framework/APDU;)S
+					aload_2;
+					bspush 10;
+					bspush 14;
+					invokestatic 73;		// library/PinManager.readData(Ljavacard/framework/APDU;[BSS)S
 					sstore_3;
-				L2:	sconst_5;
+				L1:	sconst_0;
 					sstore 4;
-				L3:	aload_2;
+				L2:	aload_2;
 					sload 4;
 					baload;
 					sspush 255;
 					sand;
 					sstore 5;
-				L4:	sload 4;
+				L3:	sload 4;
 					sconst_1;
 					sadd;
 					sstore 6;
-				L5:	sload 5;
+				L4:	sload 5;
 					sconst_2;
 					sadd;
 					sload_3;
-					if_scmple L7;
-				L6:	sspush 26368;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L7:	aload_2;
+					if_scmple L6;
+				L5:	sspush 26368;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L6:	aload_2;
 					sload 6;
 					sload 5;
 					sadd;
@@ -1840,178 +1986,167 @@
 					sspush 255;
 					sand;
 					sstore 7;
-				L8:	sload 6;
+				L7:	sload 6;
 					sload 5;
 					sadd;
 					sconst_1;
 					sadd;
 					sstore 8;
-				L9:	sload 5;
+				L8:	sload 5;
 					sload 7;
 					sadd;
 					sconst_2;
-					sadd;
-					sload_3;
-					if_scmpeq L11;
-				L10:	sspush 26368;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L11:	aload_2;
-					sload 6;
-					sload 5;
-					sconst_4;
-					bspush 6;
-					invokestatic 71;		// library/PinManager.isDigits([BSSSS)Z
-					ifeq L13;
-				L12:	aload_2;
-					sload 8;
-					sload 7;
-					sconst_4;
-					bspush 6;
-					invokestatic 71;		// library/PinManager.isDigits([BSSSS)Z
-					ifne L14;
-				L13:	sspush 27264;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L14:	sload 5;
-					sload 7;
-					if_scmpne L17;
-				L15:	aload_2;
-					sload 6;
-					aload_2;
-					sload 8;
-					sload 5;
-					invokestatic 117;		// javacard/framework/Util.arrayCompare([BS[BSS)B
-					ifne L17;
-				L16:	sspush 27264;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L17:	getfield_a_this 29;		// reference library/PinManager.pin
-					aload_2;
-					sload 6;
-					sload 5;
-					s2b;
-					invokevirtual 109;		// check([BSB)Z
-					ifne L19;
-				L18:	aload_0;
-					invokespecial 110;		// library/PinManager.failPin()V
-				L19:	invokestatic 72;		// javacard/framework/JCSystem.beginTransaction()V
-					getfield_a_this 28;		// reference library/PinManager.keys
-					aload_2;
-					sload 8;
-					sload 7;
-					invokevirtual 113;		// onPinChanged([BSS)V
-					getfield_a_this 29;		// reference library/PinManager.pin
-					aload_2;
-					sload 8;
-					sload 7;
-					s2b;
-					invokevirtual 106;		// update([BSB)V
-					invokestatic 75;		// javacard/framework/JCSystem.commitTransaction()V
-					getfield_a_this 29;		// reference library/PinManager.pin
-					aload_2;
-					sload 8;
-					sload 7;
-					s2b;
-					invokevirtual 109;		// check([BSB)Z
-					pop;
-					return;
-		}
-
-		.method public unblock(Ljavacard/framework/APDU;)V 9 {
-			.stack 6;
-			.locals 7;
-
-			.descriptor	Ljavacard/framework/APDU;	3.10;
-
-				L0:	aload_0;
-					invokevirtual 63;		// requireActive()V
-					aload_1;
-					invokevirtual 56;		// getBuffer()[B
-					astore_2;
-				L1:	aload_1;
-					invokestatic 70;		// library/PinManager.readData(Ljavacard/framework/APDU;)S
-					sstore_3;
-				L2:	sconst_5;
-					sstore 4;
-				L3:	sload_3;
-					bspush 9;
-					if_scmpge L5;
-				L4:	sspush 26368;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L5:	sload 4;
-					sstore 5;
-				L6:	aload_2;
-					sload 4;
-					bspush 8;
-					sadd;
-					baload;
-					sspush 255;
-					sand;
-					sstore 6;
-				L7:	sload 4;
-					bspush 8;
-					sadd;
-					sconst_1;
-					sadd;
-					sstore 7;
-				L8:	bspush 9;
-					sload 6;
 					sadd;
 					sload_3;
 					if_scmpeq L10;
 				L9:	sspush 26368;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L10:	aload_2;
-					sload 5;
-					bspush 8;
-					bspush 8;
-					bspush 8;
-					invokestatic 71;		// library/PinManager.isDigits([BSSSS)Z
-					ifeq L12;
-				L11:	aload_2;
-					sload 7;
 					sload 6;
+					sload 5;
 					sconst_4;
 					bspush 6;
-					invokestatic 71;		// library/PinManager.isDigits([BSSSS)Z
+					invokestatic 74;		// library/PinManager.isDigits([BSSSS)Z
+					ifeq L12;
+				L11:	aload_2;
+					sload 8;
+					sload 7;
+					sconst_4;
+					bspush 6;
+					invokestatic 74;		// library/PinManager.isDigits([BSSSS)Z
 					ifne L13;
 				L12:	sspush 27264;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L13:	getfield_a_this 30;		// reference library/PinManager.puk
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L13:	sload 5;
+					sload 7;
+					if_scmpne L16;
+				L14:	aload_2;
+					sload 6;
 					aload_2;
-					sload 5;
-					bspush 8;
-					invokevirtual 109;		// check([BSB)Z
-					ifne L18;
-				L14:	getfield_a_this 30;		// reference library/PinManager.puk
-					invokevirtual 105;		// getTriesRemaining()B
-					sstore 8;
-				L15:	sload 8;
-					ifne L17;
-				L16:	aload_0;
-					sconst_3;
-					putfield_b 32;		// byte library/PinManager.state
-					sspush 27011;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L17:	sspush 25536;
 					sload 8;
-					sadd;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L18:	invokestatic 72;		// javacard/framework/JCSystem.beginTransaction()V
-					getfield_a_this 28;		// reference library/PinManager.keys
-					aload_2;
 					sload 5;
-					bspush 8;
-					sload 7;
-					sload 6;
-					invokevirtual 114;		// onUnblock([BSSSS)V
-					getfield_a_this 29;		// reference library/PinManager.pin
+					invokestatic 125;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+					ifne L16;
+				L15:	sspush 27264;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L16:	getfield_a_this 30;		// reference library/PinManager.pin
 					aload_2;
-					sload 7;
 					sload 6;
+					sload 5;
 					s2b;
-					invokevirtual 106;		// update([BSB)V
-					invokestatic 75;		// javacard/framework/JCSystem.commitTransaction()V
+					invokevirtual 117;		// check([BSB)Z
+					ifne L18;
+				L17:	aload_0;
+					invokespecial 118;		// library/PinManager.failPin()V
+				L18:	invokestatic 75;		// javacard/framework/JCSystem.beginTransaction()V
+					getfield_a_this 29;		// reference library/PinManager.keys
+					aload_2;
+					sload 8;
+					sload 7;
+					invokevirtual 121;		// onPinChanged([BSS)V
+					getfield_a_this 30;		// reference library/PinManager.pin
+					aload_2;
+					sload 8;
+					sload 7;
+					s2b;
+					invokevirtual 114;		// update([BSB)V
+					invokestatic 78;		// javacard/framework/JCSystem.commitTransaction()V
+					getfield_a_this 30;		// reference library/PinManager.pin
+					aload_2;
+					sload 8;
+					sload 7;
+					s2b;
+					invokevirtual 117;		// check([BSB)Z
+					pop;
+					return;
+		}
+
+		.method public unblock(Ljavacard/framework/APDU;[B)V 9 {
+			.stack 6;
+			.locals 5;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_0;
+					invokevirtual 66;		// requireActive()V
+					aload_1;
+					aload_2;
+					bspush 13;
+					bspush 15;
+					invokestatic 73;		// library/PinManager.readData(Ljavacard/framework/APDU;[BSS)S
+					sstore_3;
+				L1:	sconst_0;
+					sstore 4;
+				L2:	aload_2;
+					bspush 8;
+					baload;
+					sspush 255;
+					sand;
+					sstore 5;
+				L3:	bspush 9;
+					sstore 6;
+				L4:	bspush 9;
+					sload 5;
+					sadd;
+					sload_3;
+					if_scmpeq L6;
+				L5:	sspush 26368;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L6:	aload_2;
+					sload 4;
+					bspush 8;
+					bspush 8;
+					bspush 8;
+					invokestatic 74;		// library/PinManager.isDigits([BSSSS)Z
+					ifeq L8;
+				L7:	aload_2;
+					sload 6;
+					sload 5;
+					sconst_4;
+					bspush 6;
+					invokestatic 74;		// library/PinManager.isDigits([BSSSS)Z
+					ifne L9;
+				L8:	sspush 27264;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L9:	getfield_a_this 31;		// reference library/PinManager.puk
+					aload_2;
+					sload 4;
+					bspush 8;
+					invokevirtual 117;		// check([BSB)Z
+					ifne L14;
+				L10:	getfield_a_this 31;		// reference library/PinManager.puk
+					invokevirtual 113;		// getTriesRemaining()B
+					sstore 7;
+				L11:	sload 7;
+					ifne L13;
+				L12:	aload_0;
+					sconst_3;
+					putfield_b 33;		// byte library/PinManager.state
 					aload_0;
-					invokevirtual 54;		// endSession()V
+					invokevirtual 55;		// endSession()V
+					sspush 27011;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L13:	sspush 25536;
+					sload 7;
+					sadd;
+					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
+				L14:	invokestatic 75;		// javacard/framework/JCSystem.beginTransaction()V
+					getfield_a_this 29;		// reference library/PinManager.keys
+					aload_2;
+					sload 4;
+					bspush 8;
+					sload 6;
+					sload 5;
+					invokevirtual 122;		// onUnblock([BSSSS)V
+					getfield_a_this 30;		// reference library/PinManager.pin
+					aload_2;
+					sload 6;
+					sload 5;
+					s2b;
+					invokevirtual 114;		// update([BSB)V
+					invokestatic 78;		// javacard/framework/JCSystem.commitTransaction()V
+					aload_0;
+					invokevirtual 55;		// endSession()V
 					return;
 		}
 
@@ -2022,28 +2157,30 @@
 			.descriptor	Ljavacard/framework/APDU;	3.10;
 
 				L0:	aload_1;
-					invokevirtual 56;		// getBuffer()[B
+					invokevirtual 58;		// getBuffer()[B
 					astore_2;
-				L1:	getfield_b_this 32;		// byte library/PinManager.state
+				L1:	getfield_b_this 33;		// byte library/PinManager.state
 					sstore_3;
 				L2:	sconst_3;
 					sstore 4;
 				L3:	sconst_5;
 					sstore 5;
-				L4:	getfield_b_this 32;		// byte library/PinManager.state
-					sconst_1;
-					if_scmpne L7;
-				L5:	getfield_a_this 29;		// reference library/PinManager.pin
-					invokevirtual 105;		// getTriesRemaining()B
+				L4:	getfield_b_this 33;		// byte library/PinManager.state
+					ifeq L8;
+				L5:	getfield_a_this 30;		// reference library/PinManager.pin
+					invokevirtual 113;		// getTriesRemaining()B
 					sstore 4;
-					getfield_a_this 30;		// reference library/PinManager.puk
-					invokevirtual 105;		// getTriesRemaining()B
+					getfield_a_this 31;		// reference library/PinManager.puk
+					invokevirtual 113;		// getTriesRemaining()B
 					sstore 5;
-					sload 4;
-					ifne L7;
-				L6:	sconst_2;
+					getfield_b_this 33;		// byte library/PinManager.state
+					sconst_1;
+					if_scmpne L8;
+				L6:	sload 4;
+					ifne L8;
+				L7:	sconst_2;
 					sstore_3;
-				L7:	aload_2;
+				L8:	aload_2;
 					sconst_0;
 					sload_3;
 					bastore;
@@ -2055,17 +2192,17 @@
 					sconst_2;
 					sload 5;
 					bastore;
-					getfield_a_this 31;		// reference library/PinManager.cardId
+					getfield_a_this 32;		// reference library/PinManager.cardId
 					sconst_0;
 					aload_2;
 					sconst_3;
 					bspush 8;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
 					aload_1;
 					sconst_0;
 					bspush 11;
-					invokevirtual 94;		// setOutgoingAndSend(SS)V
+					invokevirtual 123;		// setOutgoingAndSend(SS)V
 					return;
 		}
 
@@ -2098,7 +2235,7 @@
 			equals(Ljava/lang/Object;)Z;
 			saveIssueData([BSS)V;
 			getInfo(Ljavacard/framework/APDU;)V;
-			setInfo(Ljavacard/framework/APDU;)V;
+			setInfo(Ljavacard/framework/APDU;[B)V;
 		}
 
 		.packageMethodTable 0 {
@@ -2112,50 +2249,50 @@
 					invokespecial 44;		// java/lang/Object.<init>()V
 					aload_0;
 					aload_1;
-					putfield_a 33;		// reference library/ProfileStore.keys
+					putfield_a 34;		// reference library/ProfileStore.keys
 					aload_0;
 					bspush 8;
 					newarray 11;
-					putfield_a 34;		// reference library/ProfileStore.policy
+					putfield_a 35;		// reference library/ProfileStore.policy
 					aload_0;
 					sconst_4;
 					newarray 11;
-					putfield_a 35;		// reference library/ProfileStore.counter
+					putfield_a 36;		// reference library/ProfileStore.counter
 					aload_0;
 					sspush 128;
 					newarray 11;
-					putfield_a 36;		// reference library/ProfileStore.profile
+					putfield_a 37;		// reference library/ProfileStore.profile
 					aload_0;
 					bspush 112;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
-					putfield_a 37;		// reference library/ProfileStore.workBuf
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 38;		// reference library/ProfileStore.workBuf
 					aload_0;
 					bspush 112;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
-					putfield_a 38;		// reference library/ProfileStore.cipherBuf
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 39;		// reference library/ProfileStore.cipherBuf
 					aload_0;
 					bspush 16;
 					sconst_2;
-					invokestatic 78;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
-					putfield_a 39;		// reference library/ProfileStore.ivRam
+					invokestatic 80;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 40;		// reference library/ProfileStore.ivRam
 					aload_0;
 					sconst_2;
-					invokestatic 76;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
-					putfield_a 40;		// reference library/ProfileStore.randomData
+					invokestatic 51;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
+					putfield_a 41;		// reference library/ProfileStore.randomData
 					aload_0;
 					bspush 14;
 					sspush 128;
 					sconst_0;
 					invokestatic 47;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
 					checkcast 0 50;		// T_CLASSORINTERFACE javacard/security/AESKey
-					putfield_a 41;		// reference library/ProfileStore.aesKey
+					putfield_a 42;		// reference library/ProfileStore.aesKey
 					aload_0;
 					bspush 13;
 					sconst_0;
-					invokestatic 77;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
-					putfield_a 42;		// reference library/ProfileStore.aesCbc
+					invokestatic 79;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
+					putfield_a 43;		// reference library/ProfileStore.aesCbc
 					return;
 		}
 
@@ -2165,39 +2302,39 @@
 
 				L0:	aload_1;
 					sload_2;
-					getfield_a_this 34;		// reference library/ProfileStore.policy
+					getfield_a_this 35;		// reference library/ProfileStore.policy
 					sconst_0;
 					bspush 8;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
 					sconst_0;
 					sstore 4;
-				L1:	goto L3;
-				L2:	getfield_a_this 35;		// reference library/ProfileStore.counter
+				L1:	sload 4;
+					sconst_4;
+					if_scmpge L3;
+				L2:	getfield_a_this 36;		// reference library/ProfileStore.counter
 					sload 4;
 					sconst_0;
 					bastore;
 					sinc 4 1;
-				L3:	sload 4;
-					sconst_4;
-					if_scmplt L2;
-				L4:	getfield_a_this 37;		// reference library/ProfileStore.workBuf
+					goto L1;
+				L3:	getfield_a_this 38;		// reference library/ProfileStore.workBuf
 					sconst_0;
 					bspush 112;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
 					aload_1;
 					sload_3;
-					getfield_a_this 37;		// reference library/ProfileStore.workBuf
+					getfield_a_this 38;		// reference library/ProfileStore.workBuf
 					sconst_0;
 					bspush 100;
-					invokestatic 101;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					invokestatic 105;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
 					pop;
 					aload_0;
-					invokespecial 125;		// library/ProfileStore.encryptWorkBufAndSave()V
+					invokespecial 134;		// library/ProfileStore.encryptWorkBufAndSave()V
 					aload_0;
-					invokespecial 126;		// library/ProfileStore.wipeWork()V
+					invokespecial 135;		// library/ProfileStore.wipeWork()V
 					return;
 		}
 
@@ -2208,58 +2345,53 @@
 			.descriptor	Ljavacard/framework/APDU;	3.10;
 
 				L0:	aload_0;
-					invokespecial 127;		// library/ProfileStore.decryptToWorkBuf()V
+					invokespecial 136;		// library/ProfileStore.decryptToWorkBuf()V
 					aload_1;
-					invokevirtual 56;		// getBuffer()[B
+					invokevirtual 58;		// getBuffer()[B
 					astore_2;
-				L1:	getfield_a_this 37;		// reference library/ProfileStore.workBuf
+				L1:	getfield_a_this 38;		// reference library/ProfileStore.workBuf
 					sconst_0;
 					aload_2;
 					sconst_0;
 					bspush 100;
-					invokestatic 101;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					invokestatic 105;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
 					pop;
 					aload_0;
-					invokespecial 126;		// library/ProfileStore.wipeWork()V
+					invokespecial 135;		// library/ProfileStore.wipeWork()V
 					aload_1;
 					sconst_0;
 					bspush 100;
-					invokevirtual 94;		// setOutgoingAndSend(SS)V
+					invokevirtual 123;		// setOutgoingAndSend(SS)V
 					return;
 		}
 
-		.method public setInfo(Ljavacard/framework/APDU;)V 3 {
+		.method public setInfo(Ljavacard/framework/APDU;[B)V 3 {
 			.stack 5;
-			.locals 2;
+			.locals 0;
 
 			.descriptor	Ljavacard/framework/APDU;	3.10;
 
 				L0:	aload_1;
-					invokevirtual 56;		// getBuffer()[B
-					astore_2;
-				L1:	aload_1;
-					invokestatic 70;		// library/PinManager.readData(Ljavacard/framework/APDU;)S
-					sstore_3;
-				L2:	sload_3;
-					bspush 84;
-					if_scmpeq L4;
-				L3:	sspush 26368;
-					invokestatic 119;		// javacard/framework/ISOException.throwIt(S)V
-				L4:	aload_0;
-					invokespecial 127;		// library/ProfileStore.decryptToWorkBuf()V
 					aload_2;
-					sconst_5;
-					getfield_a_this 37;		// reference library/ProfileStore.workBuf
+					bspush 84;
+					bspush 84;
+					invokestatic 73;		// library/PinManager.readData(Ljavacard/framework/APDU;[BSS)S
+					pop;
+					aload_0;
+					invokespecial 136;		// library/ProfileStore.decryptToWorkBuf()V
+					aload_2;
+					sconst_0;
+					getfield_a_this 38;		// reference library/ProfileStore.workBuf
 					bspush 12;
 					bspush 84;
-					invokestatic 101;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					invokestatic 105;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
 					pop;
-					invokestatic 72;		// javacard/framework/JCSystem.beginTransaction()V
+					invokestatic 75;		// javacard/framework/JCSystem.beginTransaction()V
 					aload_0;
-					invokespecial 125;		// library/ProfileStore.encryptWorkBufAndSave()V
-					invokestatic 75;		// javacard/framework/JCSystem.commitTransaction()V
+					invokespecial 134;		// library/ProfileStore.encryptWorkBufAndSave()V
+					invokestatic 78;		// javacard/framework/JCSystem.commitTransaction()V
 					aload_0;
-					invokespecial 126;		// library/ProfileStore.wipeWork()V
+					invokespecial 135;		// library/ProfileStore.wipeWork()V
 					return;
 		}
 
@@ -2267,44 +2399,44 @@
 			.stack 6;
 			.locals 0;
 
-				L0:	getfield_a_this 40;		// reference library/ProfileStore.randomData
-					getfield_a_this 39;		// reference library/ProfileStore.ivRam
+				L0:	getfield_a_this 41;		// reference library/ProfileStore.randomData
+					getfield_a_this 40;		// reference library/ProfileStore.ivRam
 					sconst_0;
 					bspush 16;
-					invokevirtual 79;		// generateData([BSS)V
-					getfield_a_this 41;		// reference library/ProfileStore.aesKey
-					getfield_a_this 33;		// reference library/ProfileStore.keys
-					invokevirtual 90;		// dek()[B
+					invokevirtual 81;		// generateData([BSS)V
+					getfield_a_this 42;		// reference library/ProfileStore.aesKey
+					getfield_a_this 34;		// reference library/ProfileStore.keys
+					invokevirtual 93;		// dek()[B
 					sconst_0;
 					invokeinterface 3 50 4;		// javacard/security/AESKey
-					getfield_a_this 42;		// reference library/ProfileStore.aesCbc
-					getfield_a_this 41;		// reference library/ProfileStore.aesKey
+					getfield_a_this 43;		// reference library/ProfileStore.aesCbc
+					getfield_a_this 42;		// reference library/ProfileStore.aesKey
 					sconst_2;
-					getfield_a_this 39;		// reference library/ProfileStore.ivRam
+					getfield_a_this 40;		// reference library/ProfileStore.ivRam
 					sconst_0;
 					bspush 16;
-					invokevirtual 91;		// init(Ljavacard/security/Key;B[BSS)V
-					getfield_a_this 42;		// reference library/ProfileStore.aesCbc
-					getfield_a_this 37;		// reference library/ProfileStore.workBuf
+					invokevirtual 94;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 43;		// reference library/ProfileStore.aesCbc
+					getfield_a_this 38;		// reference library/ProfileStore.workBuf
 					sconst_0;
 					bspush 112;
-					getfield_a_this 38;		// reference library/ProfileStore.cipherBuf
+					getfield_a_this 39;		// reference library/ProfileStore.cipherBuf
 					sconst_0;
-					invokevirtual 116;		// doFinal([BSS[BS)S
+					invokevirtual 124;		// doFinal([BSS[BS)S
 					pop;
-					getfield_a_this 39;		// reference library/ProfileStore.ivRam
+					getfield_a_this 40;		// reference library/ProfileStore.ivRam
 					sconst_0;
-					getfield_a_this 36;		// reference library/ProfileStore.profile
+					getfield_a_this 37;		// reference library/ProfileStore.profile
 					sconst_0;
 					bspush 16;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
-					getfield_a_this 38;		// reference library/ProfileStore.cipherBuf
+					getfield_a_this 39;		// reference library/ProfileStore.cipherBuf
 					sconst_0;
-					getfield_a_this 36;		// reference library/ProfileStore.profile
+					getfield_a_this 37;		// reference library/ProfileStore.profile
 					bspush 16;
 					bspush 112;
-					invokestatic 83;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					invokestatic 84;		// javacard/framework/Util.arrayCopy([BS[BSS)S
 					pop;
 					return;
 		}
@@ -2313,25 +2445,25 @@
 			.stack 6;
 			.locals 0;
 
-				L0:	getfield_a_this 41;		// reference library/ProfileStore.aesKey
-					getfield_a_this 33;		// reference library/ProfileStore.keys
-					invokevirtual 90;		// dek()[B
+				L0:	getfield_a_this 42;		// reference library/ProfileStore.aesKey
+					getfield_a_this 34;		// reference library/ProfileStore.keys
+					invokevirtual 93;		// dek()[B
 					sconst_0;
 					invokeinterface 3 50 4;		// javacard/security/AESKey
-					getfield_a_this 42;		// reference library/ProfileStore.aesCbc
-					getfield_a_this 41;		// reference library/ProfileStore.aesKey
+					getfield_a_this 43;		// reference library/ProfileStore.aesCbc
+					getfield_a_this 42;		// reference library/ProfileStore.aesKey
 					sconst_1;
-					getfield_a_this 36;		// reference library/ProfileStore.profile
+					getfield_a_this 37;		// reference library/ProfileStore.profile
 					sconst_0;
 					bspush 16;
-					invokevirtual 91;		// init(Ljavacard/security/Key;B[BSS)V
-					getfield_a_this 42;		// reference library/ProfileStore.aesCbc
-					getfield_a_this 36;		// reference library/ProfileStore.profile
+					invokevirtual 94;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 43;		// reference library/ProfileStore.aesCbc
+					getfield_a_this 37;		// reference library/ProfileStore.profile
 					bspush 16;
 					bspush 112;
-					getfield_a_this 37;		// reference library/ProfileStore.workBuf
+					getfield_a_this 38;		// reference library/ProfileStore.workBuf
 					sconst_0;
-					invokevirtual 116;		// doFinal([BSS[BS)S
+					invokevirtual 124;		// doFinal([BSS[BS)S
 					pop;
 					return;
 		}
@@ -2340,17 +2472,17 @@
 			.stack 4;
 			.locals 0;
 
-				L0:	getfield_a_this 37;		// reference library/ProfileStore.workBuf
+				L0:	getfield_a_this 38;		// reference library/ProfileStore.workBuf
 					sconst_0;
 					bspush 112;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
-					getfield_a_this 38;		// reference library/ProfileStore.cipherBuf
+					getfield_a_this 39;		// reference library/ProfileStore.cipherBuf
 					sconst_0;
 					bspush 112;
 					sconst_0;
-					invokestatic 99;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					invokestatic 103;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
 					pop;
 					return;
 		}

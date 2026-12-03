@@ -38,11 +38,13 @@ public class LibraryApplet extends Applet {
     private static final short ISS_POLICY  = (short) 23;
     private static final short ISS_PROFILE = (short) 31;
     private static final short ISS_LENGTH  = (short) 131;
+    private static final short MAX_COMMAND_DATA = (short) 240;
 
     private KeyManager keyManager;     // khoa AES
     private PinManager pinManager;     // PIN/PUK
     private ProfileStore profileStore; // ho so ma hoa
     private PhotoStore photoStore;     // anh the ma hoa
+    private byte[] commandData;
 
     // ================= KHOI TAO =================
     private LibraryApplet() {
@@ -50,6 +52,7 @@ public class LibraryApplet extends Applet {
         pinManager = new PinManager(keyManager);
         profileStore = new ProfileStore(keyManager);
         photoStore = new PhotoStore(keyManager);
+        commandData = JCSystem.makeTransientByteArray(MAX_COMMAND_DATA, JCSystem.CLEAR_ON_DESELECT);
     }
 
     /** JCRE goi ham nay khi cai applet: tao doi tuong va dang ky AID. */
@@ -64,6 +67,7 @@ public class LibraryApplet extends Applet {
 
     // ================= NHAN LENH APDU =================
     public void process(APDU apdu) {
+        clearCommandData();
         // Lenh SELECT applet: khong can xu ly them
         if (selectingApplet()) {
             return;
@@ -76,16 +80,34 @@ public class LibraryApplet extends Applet {
             ISOException.throwIt(ISO7816.SW_CLA_NOT_SUPPORTED);     // 6E00
         }
 
-        // The da bi huy thi moi lenh deu tra 6983
-        pinManager.checkNotDestroyed();
+        byte ins = buf[ISO7816.OFFSET_INS];
+        if (ins != INS_GET_STATUS) {
+            pinManager.checkNotDestroyed();
+        }
+        if (ins != INS_GET_PHOTO && ins != INS_SET_PHOTO
+                && (buf[ISO7816.OFFSET_P1] != 0 || buf[ISO7816.OFFSET_P2] != 0)) {
+            ISOException.throwIt(ISO7816.SW_INCORRECT_P1P2);
+        }
+        try {
+            dispatch(apdu, ins);
+        } finally {
+            if (ins != INS_GET_PHOTO) {
+                clearCommandData();
+            }
+        }
+    }
 
-        // Chia lenh theo INS
-        switch (buf[ISO7816.OFFSET_INS]) {
+    private void clearCommandData() {
+        Util.arrayFillNonAtomic(commandData, (short) 0, MAX_COMMAND_DATA, (byte) 0);
+    }
+
+    private void dispatch(APDU apdu, byte ins) {
+        switch (ins) {
             case INS_ISSUE_CARD: issueCard(apdu);          break;
             case INS_GET_STATUS: pinManager.getStatus(apdu); break;
-            case INS_VERIFY_PIN: pinManager.verifyPin(apdu); break;
-            case INS_CHANGE_PIN: pinManager.changePin(apdu); break;
-            case INS_UNBLOCK:    pinManager.unblock(apdu);   break;
+            case INS_VERIFY_PIN: pinManager.verifyPin(apdu, commandData); break;
+            case INS_CHANGE_PIN: pinManager.changePin(apdu, commandData); break;
+            case INS_UNBLOCK:    pinManager.unblock(apdu, commandData);   break;
             case INS_GET_INFO:
                 pinManager.requireActive();     // chua phat hanh -> 6985
                 pinManager.requireVerified();   // chua xac thuc PIN -> 6982
@@ -94,17 +116,17 @@ public class LibraryApplet extends Applet {
             case INS_SET_INFO:
                 pinManager.requireActive();
                 pinManager.requireVerified();
-                profileStore.setInfo(apdu);
+                profileStore.setInfo(apdu, commandData);
                 break;
             case INS_GET_PHOTO:
                 pinManager.requireActive();
                 pinManager.requireVerified();
-                photoStore.getPhoto(apdu);
+                photoStore.getPhoto(apdu, commandData);
                 break;
             case INS_SET_PHOTO:
                 pinManager.requireActive();
                 pinManager.requireVerified();
-                photoStore.setPhoto(apdu);      // khong huy phien (FR-17 khong ap dung)
+                photoStore.setPhoto(apdu, commandData);
                 break;
             default:
                 ISOException.throwIt(ISO7816.SW_INS_NOT_SUPPORTED); // 6D00
@@ -118,34 +140,32 @@ public class LibraryApplet extends Applet {
     private void issueCard(APDU apdu) {
         pinManager.requireBlank();                  // khong phai the trang -> 6985
 
-        byte[] buf = apdu.getBuffer();
-        short len = PinManager.readData(apdu);
-        if (len != ISS_LENGTH) {
-            ISOException.throwIt(PinManager.SW_WRONG_LENGTH);       // 6700
-        }
-
-        short base   = ISO7816.OFFSET_CDATA;
-        short pinLen = (short) (buf[(short) (base + ISS_PIN_LEN)] & 0xFF);
-        short pinOff = (short) (base + ISS_PIN);
-        short pukOff = (short) (base + ISS_PUK);
+        PinManager.readData(apdu, commandData, ISS_LENGTH, ISS_LENGTH);
+        byte[] buf = commandData;
+        short pinLen = (short) (buf[ISS_PIN_LEN] & 0xFF);
 
         // PIN: 4..6 chu so; PUK: dung 8 chu so
-        if (!PinManager.isDigits(buf, pinOff, pinLen,
+        if (!PinManager.isDigits(buf, ISS_PIN, pinLen,
                                  PinManager.PIN_MIN_LEN, PinManager.PIN_MAX_LEN)
-                || !PinManager.isDigits(buf, pukOff, PinManager.PUK_LEN,
+                || !PinManager.isDigits(buf, ISS_PUK, PinManager.PUK_LEN,
                                         PinManager.PUK_LEN, PinManager.PUK_LEN)) {
             ISOException.throwIt(PinManager.SW_INVALID_DATA);       // 6A80
+        }
+        for (short off = (short) (ISS_PIN + pinLen); off < ISS_PUK; off++) {
+            if (buf[off] != 0) {
+                ISOException.throwIt(PinManager.SW_INVALID_DATA);
+            }
         }
 
         // Ghi moi thu trong MOT giao dich: loi giua chung thi the van la the trang.
         JCSystem.beginTransaction();
 
         // ma the, PIN, PUK, roi chuyen trang thai sang hoat dong
-        pinManager.setupFromIssue(buf, (short) (base + ISS_CARD_ID), pinOff, pinLen, pukOff);
+        pinManager.setupFromIssue(buf, ISS_CARD_ID, ISS_PIN, pinLen, ISS_PUK);
 
         // luu chinh sach (8 byte) va ho so 100 byte ma hoa bang DEK vua sinh.
         //         Khong duoc goi beginTransaction trong ham nay vi dang trong giao dich.
-        profileStore.saveIssueData(buf, (short) (base + ISS_POLICY), (short) (base + ISS_PROFILE));
+        profileStore.saveIssueData(buf, ISS_POLICY, ISS_PROFILE);
 
         JCSystem.commitTransaction();
 

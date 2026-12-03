@@ -61,7 +61,7 @@ public class PinManager {
     //  CAC HAM KIEM TRA DIEU KIEN (nguoi khac cung goi duoc)
     // =====================================================================
 
-    /** The da bi huy thi moi lenh deu tra 6983 (TC-08). Goi o dau process(). */
+    /** Chan cac lenh nghiep vu tren the da bi huy. GET_STATUS duoc phep doc. */
     public void checkNotDestroyed() {
         if (state == STATE_DESTROYED) {
             ISOException.throwIt(SW_PIN_BLOCKED);
@@ -110,20 +110,30 @@ public class PinManager {
     //  HAM TIEN ICH
     // =====================================================================
 
-    /**
-     * Nhan du lieu cua lenh APDU vao buffer. Tra ve do dai du lieu (Lc).
-     * Luu y: voi du lieu lon nhu ISSUE_CARD (131 byte), buffer APDU phai du lon
-     * (>= 136 byte). jCardSim va da so the that dap ung duoc; neu the that co buffer nho
-     * hon thi can nhan lam nhieu lan bang receiveBytes.
-     */
-    public static short readData(APDU apdu) {
+    /** Nhan short APDU theo tung dot vao mang transient, bat dau tai offset 0. */
+    static short readData(APDU apdu, byte[] data, short minLength, short maxLength) {
         byte[] buf = apdu.getBuffer();
-        short lc = (short) (buf[ISO7816.OFFSET_LC] & 0xFF);
-        short read = apdu.setIncomingAndReceive();
-        if (read != lc) {
+        short chunk = apdu.setIncomingAndReceive();
+        short length = apdu.getIncomingLength();
+        short offset = apdu.getOffsetCdata();
+        if (offset != ISO7816.OFFSET_CDATA || length < minLength
+                || length > maxLength || length > data.length) {
             ISOException.throwIt(SW_WRONG_LENGTH);
         }
-        return lc;
+        short received = 0;
+        while (received < length) {
+            if (chunk <= 0 || chunk > (short) (length - received)
+                    || chunk > (short) (buf.length - offset)) {
+                ISOException.throwIt(SW_WRONG_LENGTH);
+            }
+            Util.arrayCopyNonAtomic(buf, offset, data, received, chunk);
+            received += chunk;
+            if (received < length) {
+                offset = 0;
+                chunk = apdu.receiveBytes(offset);
+            }
+        }
+        return length;
     }
 
     /** Kiem tra mang con co do dai trong [min, max] va toan ky tu '0'..'9' (ASCII 0x30..0x39). */
@@ -169,11 +179,10 @@ public class PinManager {
     //  VERIFY_PIN (INS 0x20): 80 20 00 00 Lc [PIN]
     //  Dung: 9000 | Sai: 63Cx | Khoa: 6983
     // =====================================================================
-    public void verifyPin(APDU apdu) {
+    public void verifyPin(APDU apdu, byte[] buf) {
         requireActive();
-        byte[] buf = apdu.getBuffer();
-        short len = readData(apdu);
-        short off = ISO7816.OFFSET_CDATA;
+        short len = readData(apdu, buf, PIN_MIN_LEN, PIN_MAX_LEN);
+        short off = 0;
 
         // Sai dinh dang thi bao loi du lieu, KHONG tinh la mot lan nhap sai
         if (!isDigits(buf, off, len, PIN_MIN_LEN, PIN_MAX_LEN)) {
@@ -204,13 +213,13 @@ public class PinManager {
     //  CHANGE_PIN (INS 0x24): 80 24 00 00 Lc [lenCu][PIN cu][lenMoi][PIN moi]
     //  Dieu kien: da VERIFY_PIN. PIN moi 4..6 chu so va khac PIN cu.
     // =====================================================================
-    public void changePin(APDU apdu) {
+    public void changePin(APDU apdu, byte[] buf) {
         requireActive();
         requireVerified();                         // chua xac thuc -> 6982
 
-        byte[] buf = apdu.getBuffer();
-        short len = readData(apdu);
-        short off = ISO7816.OFFSET_CDATA;
+        short len = readData(apdu, buf, (short) (2 + 2 * PIN_MIN_LEN),
+                (short) (2 + 2 * PIN_MAX_LEN));
+        short off = 0;
 
         // Tach du lieu: [lenCu 1][PIN cu][lenMoi 1][PIN moi]
         short oldLen = (short) (buf[off] & 0xFF);
@@ -258,20 +267,14 @@ public class PinManager {
     //  UNBLOCK (INS 0x2C): 80 2C 00 00 Lc [PUK 8][lenMoi 1][PIN moi]
     //  Khong can PIN. PUK sai 5 lan thi the bi huy (trang thai 3).
     // =====================================================================
-    public void unblock(APDU apdu) {
+    public void unblock(APDU apdu, byte[] buf) {
         requireActive();
 
-        byte[] buf = apdu.getBuffer();
-        short len = readData(apdu);
-        short off = ISO7816.OFFSET_CDATA;
-
-        // Tach du lieu: [PUK 8][lenMoi 1][PIN moi]
-        if (len < (short) (PUK_LEN + 1)) {
-            ISOException.throwIt(SW_WRONG_LENGTH);
-        }
-        short pukOff = off;
-        short newLen = (short) (buf[(short) (off + PUK_LEN)] & 0xFF);
-        short newOff = (short) (off + PUK_LEN + 1);
+        short len = readData(apdu, buf, (short) (PUK_LEN + 1 + PIN_MIN_LEN),
+                (short) (PUK_LEN + 1 + PIN_MAX_LEN));
+        short pukOff = 0;
+        short newLen = (short) (buf[PUK_LEN] & 0xFF);
+        short newOff = (short) (PUK_LEN + 1);
         if ((short) (PUK_LEN + 1 + newLen) != len) {
             ISOException.throwIt(SW_WRONG_LENGTH);
         }
@@ -287,6 +290,7 @@ public class PinManager {
             byte tries = puk.getTriesRemaining();
             if (tries == 0) {
                 state = STATE_DESTROYED;           // ghi trang thai huy truoc khi bao loi
+                endSession();
                 ISOException.throwIt(SW_PIN_BLOCKED);
             }
             ISOException.throwIt((short) (SW_WRONG_TRIES + tries));
@@ -312,10 +316,10 @@ public class PinManager {
         byte st = state;
         byte pinLeft = PIN_TRY_LIMIT;
         byte pukLeft = PUK_TRY_LIMIT;
-        if (state == STATE_ACTIVE) {
+        if (state != STATE_BLANK) {
             pinLeft = pin.getTriesRemaining();
             pukLeft = puk.getTriesRemaining();
-            if (pinLeft == 0) {
+            if (state == STATE_ACTIVE && pinLeft == 0) {
                 st = STATE_PIN_LOCK;               // PIN het luot -> bao trang thai 2 (khong luu)
             }
         }

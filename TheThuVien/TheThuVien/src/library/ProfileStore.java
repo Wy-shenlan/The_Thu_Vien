@@ -87,18 +87,14 @@ public class ProfileStore {
     //  SET_INFO (INS 0x31): 80 31 00 00 54 [84 byte: ho ten 48 | ngay sinh 4 | lop 32]
     //  Giu nguyen MSSV (byte 0..11) va han the (byte 96..99). KHONG huy phien.
     // =====================================================================
-    public void setInfo(APDU apdu) {
-        byte[] buf = apdu.getBuffer();
-        short len = PinManager.readData(apdu);
-        if (len != SET_INFO_LEN) {
-            ISOException.throwIt(PinManager.SW_WRONG_LENGTH);   // 6700
-        }
+    public void setInfo(APDU apdu, byte[] buf) {
+        PinManager.readData(apdu, buf, SET_INFO_LEN, SET_INFO_LEN);
 
         // 1. Giai ma ho so hien tai ra workBuf
         decryptToWorkBuf();
 
         // 2. Ghi de 84 byte moi vao vi tri 12..95 (workBuf dang chua ho so ro)
-        Util.arrayCopyNonAtomic(buf, ISO7816.OFFSET_CDATA, workBuf, SET_INFO_OFFSET, SET_INFO_LEN);
+        Util.arrayCopyNonAtomic(buf, (short) 0, workBuf, SET_INFO_OFFSET, SET_INFO_LEN);
 
         // 3. Ma hoa lai voi IV moi va ghi EEPROM trong mot giao dich
         JCSystem.beginTransaction();
