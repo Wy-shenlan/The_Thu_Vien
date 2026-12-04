@@ -1,5 +1,5 @@
 // converted by version 1.3
-// on Thu Dec 03 21:02:09 ICT 2026
+// on Fri Dec 04 16:36:44 ICT 2026
 
 .package library {
 	.aid 0xF0:0x4C:0x49:0x42:0x0;
@@ -657,9 +657,7 @@
 					pop;
 					sconst_1;
 					sstore 5;
-				L1:	sload 5;
-					bspush 100;
-					if_scmpge L3;
+				L1:	goto L3;
 				L2:	getfield_a_this 11;		// reference library/KeyManager.sha256
 					invokevirtual 86;		// reset()V
 					getfield_a_this 11;		// reference library/KeyManager.sha256
@@ -676,8 +674,10 @@
 					invokevirtual 87;		// doFinal([BSS[BS)S
 					pop;
 					sinc 5 1;
-					goto L1;
-				L3:	getfield_a_this 7;		// reference library/KeyManager.hashBufRam
+				L3:	sload 5;
+					bspush 100;
+					if_scmplt L2;
+				L4:	getfield_a_this 7;		// reference library/KeyManager.hashBufRam
 					sconst_0;
 					getfield_a_this 6;		// reference library/KeyManager.kekRam
 					sconst_0;
@@ -927,25 +927,24 @@
 					aload_1;
 					sload_3;
 					invokespecial 60;		// library/LibraryApplet.dispatch(Ljavacard/framework/APDU;B)V
-				L14:	sload_3;
+					goto L17;
+				L14:	astore 4;
+					sload_3;
 					bspush 50;
-					if_scmpeq L20;
+					if_scmpeq L16;
 				L15:	aload_0;
 					invokespecial 56;		// library/LibraryApplet.clearCommandData()V
-					goto L20;
-				L16:	astore 4;
+				L16:	aload 4;
+					athrow;
 				L17:	sload_3;
 					bspush 50;
 					if_scmpeq L19;
 				L18:	aload_0;
 					invokespecial 56;		// library/LibraryApplet.clearCommandData()V
-				L19:	aload 4;
-					athrow;
-				L20:	return;
+				L19:	return;
 			.exceptionTable {
 				// start_block end_block handler_block catch_type_index
-				L13 L14 L16 0;
-				L16 L17 L16 0;
+				L13 L14 L14 0;
 			}
 		}
 
@@ -1075,9 +1074,7 @@
 					sload_3;
 					sadd;
 					sstore 4;
-				L6:	sload 4;
-					bspush 15;
-					if_scmpge L10;
+				L6:	goto L10;
 				L7:	aload_2;
 					sload 4;
 					baload;
@@ -1085,8 +1082,10 @@
 				L8:	sspush 27264;
 					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L9:	sinc 4 1;
-					goto L6;
-				L10:	invokestatic 75;		// javacard/framework/JCSystem.beginTransaction()V
+				L10:	sload 4;
+					bspush 15;
+					if_scmplt L7;
+				L11:	invokestatic 75;		// javacard/framework/JCSystem.beginTransaction()V
 					getfield_a_this 15;		// reference library/LibraryApplet.pinManager
 					aload_2;
 					sconst_0;
@@ -1750,9 +1749,7 @@
 					invokestatic 127;		// javacard/framework/ISOException.throwIt(S)V
 				L9:	sconst_0;
 					sstore 8;
-				L10:	sload 8;
-					sload 6;
-					if_scmpge L17;
+				L10:	goto L17;
 				L11:	sload 5;
 					ifle L14;
 				L12:	sload 5;
@@ -1781,15 +1778,17 @@
 					sstore 8;
 					sload 8;
 					sload 6;
-					if_scmpge L10;
+					if_scmpge L17;
 				L16:	sconst_0;
 					sstore 7;
 					aload_0;
 					sload 7;
 					invokevirtual 112;		// receiveBytes(S)S
 					sstore 5;
-					goto L10;
-				L17:	sload 6;
+				L17:	sload 8;
+					sload 6;
+					if_scmplt L11;
+				L18:	sload 6;
 					sreturn;
 		}
 
@@ -1807,9 +1806,7 @@
 					sreturn;
 				L3:	sconst_0;
 					sstore 5;
-				L4:	sload 5;
-					sload_2;
-					if_scmpge L10;
+				L4:	goto L10;
 				L5:	aload_0;
 					sload_1;
 					sload 5;
@@ -1825,8 +1822,10 @@
 				L8:	sconst_0;
 					sreturn;
 				L9:	sinc 5 1;
-					goto L4;
-				L10:	sconst_1;
+				L10:	sload 5;
+					sload_2;
+					if_scmplt L5;
+				L11:	sconst_1;
 					sreturn;
 		}
 
@@ -2309,16 +2308,16 @@
 					pop;
 					sconst_0;
 					sstore 4;
-				L1:	sload 4;
-					sconst_4;
-					if_scmpge L3;
+				L1:	goto L3;
 				L2:	getfield_a_this 36;		// reference library/ProfileStore.counter
 					sload 4;
 					sconst_0;
 					bastore;
 					sinc 4 1;
-					goto L1;
-				L3:	getfield_a_this 38;		// reference library/ProfileStore.workBuf
+				L3:	sload 4;
+					sconst_4;
+					if_scmplt L2;
+				L4:	getfield_a_this 38;		// reference library/ProfileStore.workBuf
 					sconst_0;
 					bspush 112;
 					sconst_0;
