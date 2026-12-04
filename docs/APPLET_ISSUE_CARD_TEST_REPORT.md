@@ -1,6 +1,6 @@
 # Kiểm thử phát hành thẻ Smart Library
 
-**Trạng thái: NOT READY để xác nhận luồng phát hành trên JCIDE qua PC/SC.** Build và Oracle Simulator đã đạt. Backend báo đã tích hợp SELECT và GET_STATUS trên thẻ BLANK qua PC/SC. Lượt phát hành riêng trên JCIDE chờ Backend đóng card handle và xác nhận thẻ BLANK dành cho kiểm thử. Chưa gửi lệnh ghi tới đầu đọc dùng chung.
+**Trạng thái: NOT READY để xác nhận luồng phát hành trên JCIDE qua PC/SC.** Build và Oracle Simulator đã đạt, gồm 102 ca PASS trong lần chạy lại M1. Backend báo SELECT/GET_STATUS BLANK qua PC/SC và 8 Simulator opt-in tests REST Card Session đã PASS thật. Lượt phát hành trên JCIDE vẫn NOT_RUN và chờ xác nhận Backend đã trả reader, thẻ BLANK dành riêng và quyền ghi. Xem [baseline commit, hash và kết quả M1](handoffs/M1_APPLET_RESULT.md).
 
 ## Build và môi trường
 
